@@ -9,7 +9,7 @@ export const pages: LandingPage[] = [
     slug: '/es/tarjeta-de-fidelidad-digital',
     kind: 'pillar',
     keyword: 'tarjeta de fidelidad digital',
-    title: 'Tarjeta de fidelidad digital en Marruecos | TRYB Loyalty',
+    title: 'Tarjeta de fidelidad digital: guía completa | TRYB Loyalty',
     description: 'Tarjeta de fidelidad digital en Apple Wallet y Google Wallet: cómo funciona, 8 tipos de tarjetas, precios desde 390 DH al mes y cumplimiento de la CNDP.',
     h1: 'Tarjeta de fidelidad digital: la guía para negocios en Marruecos',
     intro: 'Una tarjeta de fidelidad digital, también llamada tarjeta de fidelidad electrónica, sustituye la tarjeta de cartón por un pase guardado en Apple Wallet o Google Wallet. El cliente la añade escaneando un código QR, sin descargar ninguna aplicación, y tú la gestionas desde un panel de control. Esta guía explica cómo funciona, los 8 tipos de tarjetas posibles y cuánto cuesta.',
