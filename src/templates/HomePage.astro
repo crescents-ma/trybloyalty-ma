@@ -9,6 +9,7 @@ import { path, CONTACT, RATING, LOCALES, type Locale } from '../i18n/config';
 import { productRating, faq, service, organization, website } from '../lib/schema';
 import { PRESS } from '../data/press';
 import posts from '../data/posts.json';
+import { TYPE_SLUGS, INDUSTRY_LINKS } from '../data/landing/order';
 
 interface Props { locale: Locale }
 const { locale } = Astro.props;
@@ -74,11 +75,18 @@ const jsonld = [
         {c.types.items.map((it, i) => (
           <article class="type">
             <div class="mini" style={`--bg:${passColors[i]}`}><span>{it.name}</span><b dir="ltr">{it.sample}</b></div>
-            <h3 class="h3">{it.name}</h3>
+            <h3 class="h3">{locale === 'fr' ? <a href={TYPE_SLUGS[i]}>{it.name}</a> : it.name}</h3>
             <p class="muted">{it.d}</p>
           </article>
         ))}
       </div>
+      {locale === 'fr' && (
+        <div class="sectors">
+          <p class="h3">Par secteur</p>
+          <ul>{INDUSTRY_LINKS.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+          <a class="link" href="/types-de-cartes">Comparer les 8 types de cartes</a>
+        </div>
+      )}
     </div>
   </section>
 
@@ -215,6 +223,14 @@ const jsonld = [
   .mini { background: var(--bg); color: #fff; border-radius: 12px; padding: 14px; aspect-ratio: 1.6; display: flex; flex-direction: column; justify-content: space-between; font-family: var(--f-sans); }
   .mini span { font-weight: 700; font-size: var(--t-sm); }
   .mini b { font-weight: 900; font-stretch: 120%; font-size: 1.6rem; color: var(--yellow); }
+  .type h3 a { text-decoration: none; }
+  .type h3 a:hover { text-decoration: underline; }
+  .type:has(h3 a) { position: relative; }
+  .type h3 a::after { content: ''; position: absolute; inset: 0; }
+  .sectors { margin-top: 32px; display: grid; gap: 14px; }
+  .sectors ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .sectors li a { display: block; border: 2px solid var(--ink); background: var(--paper); padding: 8px 14px; font-weight: 700; text-decoration: none; }
+  .sectors li a:hover { background: var(--ink); color: var(--yellow); }
   .steps { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-top: var(--rule); }
   .steps li { padding: 20px 18px 8px 0; display: grid; gap: 10px; align-content: start; }
   .steps li + li { border-inline-start: var(--rule); padding-inline-start: 18px; }

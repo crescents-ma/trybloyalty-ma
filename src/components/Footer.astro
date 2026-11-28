@@ -2,6 +2,7 @@
 import { path, CONTACT, LEGAL, type Locale } from '../i18n/config';
 import { ui } from '../i18n/ui';
 import Logo from './Logo.astro';
+import { INDUSTRY_LINKS } from '../data/landing/order';
 
 interface Props { locale: Locale }
 const { locale } = Astro.props;
@@ -33,7 +34,11 @@ const countries = [
         <li><a href={path('pricing', locale)}>{t.nav.pricing}</a></li>
         <li><a href={CONTACT.scanner} rel="noopener" target="_blank">Scanner PWA</a></li>
         <li><a href={CONTACT.api} rel="noopener" target="_blank">{t.footer.api}</a></li>
+        <li><a href="/carte-de-fidelite-digitale" lang="fr">Carte de fidélité digitale</a></li>
+        <li><a href="/types-de-cartes" lang="fr">Types de cartes</a></li>
       </ul>
+      <h2 class="fh follow">Secteurs</h2>
+      <ul>{INDUSTRY_LINKS.map((l) => <li><a href={l.href} lang="fr">{l.label}</a></li>)}</ul>
     </div>
     <div>
       <h2 class="fh">{t.footer.company}</h2>

@@ -1,0 +1,48 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Pass from '../components/Pass.astro';
+import DemoForm from '../components/DemoForm.astro';
+import { productRating, breadcrumb } from '../lib/schema';
+import type { LandingPage } from '../data/landing/types';
+
+interface Props { path: string; title: string; description: string; h1: string; intro: string; crumb: string; pages: LandingPage[]; pillar?: LandingPage }
+const { path, title, description, h1, intro, crumb, pages, pillar } = Astro.props;
+const jsonld = [
+  productRating,
+  breadcrumb([{ name: 'Accueil', path: '/' }, { name: crumb, path }]),
+  { '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: pages.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.h1, url: `https://trybloyalty.ma${p.slug}` })) },
+];
+---
+<Base locale="fr" title={title} description={description} canonical={path} jsonld={jsonld}>
+  <PageHero locale="fr" h1={h1} intro={intro} crumb={crumb}>
+    {pillar && <p><a class="link" href={pillar.slug}>{pillar.h1}</a></p>}
+  </PageHero>
+  <section class="sec">
+    <div class="wrap">
+      <ul class="cards">
+        {pages.map((p) => (
+          <li>
+            <a href={p.slug}>
+              <Pass {...p.pass} size="sm" />
+              <span class="h3">{p.h1}</span>
+              <span class="muted">{p.description}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+  <section class="sec sec-yellow">
+    <div class="wrap grid-2" style="align-items:center">
+      <p class="h2">Pas sûr de la carte qui vous convient ? On vous conseille gratuitement.</p>
+      <DemoForm locale="fr" id="demo-hub" source={`hub:${path}`} />
+    </div>
+  </section>
+</Base>
+<style>
+  .cards { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+  .cards a { display: grid; gap: 12px; align-content: start; height: 100%; padding: 16px; border: var(--rule); text-decoration: none; background: var(--paper); transition: transform .15s, box-shadow .15s; }
+  .cards a:hover { transform: translate(-3px, -3px); box-shadow: 6px 6px 0 var(--ink); }
+  .cards .muted { font-size: var(--t-sm); }
+</style>

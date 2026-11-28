@@ -2,6 +2,7 @@
 // (The previous site's sitemap listed only 7 pages and its blog sitemap returned 404.)
 import { ROUTES, LOCALE_ORDER, alternates, abs, type PageKey } from '../i18n/config';
 import posts from '../data/posts.json';
+import { LANDING } from '../data/landing';
 
 export function GET() {
   const now = new Date().toISOString().slice(0, 10);
@@ -14,6 +15,9 @@ export function GET() {
       if (!p) continue;
       urls.push(`<url><loc>${abs(p)}</loc><lastmod>${now}</lastmod>${altXml}</url>`);
     }
+  }
+  for (const p of [...LANDING.map((l) => l.slug), '/types-de-cartes', '/programme-fidelite']) {
+    urls.push(`<url><loc>${abs(p)}</loc><lastmod>${now}</lastmod></url>`);
   }
   for (const p of posts) {
     urls.push(`<url><loc>${abs(p.path)}</loc><lastmod>${(p.date || now).slice(0, 10)}</lastmod></url>`);

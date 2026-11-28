@@ -1,0 +1,10 @@
+---
+// Trade landing pages under /programme-fidelite/...
+import LandingPage from '../../templates/LandingPage.astro';
+import { industryPages } from '../../data/landing/industry-pages';
+export function getStaticPaths() {
+  return industryPages.map((p) => ({ params: { slug: p.slug.replace('/programme-fidelite/', '') }, props: { page: p } }));
+}
+const { page } = Astro.props;
+---
+<LandingPage page={page} />

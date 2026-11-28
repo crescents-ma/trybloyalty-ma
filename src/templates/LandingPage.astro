@@ -1,0 +1,154 @@
+---
+import Base from '../layouts/Base.astro';
+import Pass from '../components/Pass.astro';
+import DemoForm from '../components/DemoForm.astro';
+import { productRating, breadcrumb, faq } from '../lib/schema';
+import { RATING } from '../i18n/config';
+import { ui } from '../i18n/ui';
+import { linkFor, HUBS } from '../data/landing';
+import type { LandingPage } from '../data/landing/types';
+
+interface Props { page: LandingPage }
+const { page } = Astro.props;
+const t = ui('fr');
+const hub = page.kind === 'industry' ? HUBS.industries : HUBS.types;
+const crumbs = page.kind === 'pillar'
+  ? [{ name: 'Accueil', path: '/' }, { name: page.h1, path: page.slug }]
+  : [{ name: 'Accueil', path: '/' }, { name: hub.label, path: hub.path }, { name: page.h1, path: page.slug }];
+const related = page.related.map(linkFor).filter(Boolean) as { href: string; label: string; kind: string }[];
+const jsonld = [
+  productRating,
+  breadcrumb(crumbs),
+  faq(page.faq),
+  {
+    '@context': 'https://schema.org', '@type': 'Service',
+    name: page.h1, serviceType: page.keyword, areaServed: 'MA', description: page.description,
+    provider: { '@id': 'https://trybloyalty.ma/#organization' },
+    offers: { '@type': 'Offer', priceCurrency: 'MAD', price: '390', description: 'À partir de 390 DH par mois, essai gratuit de 14 jours' },
+  },
+];
+---
+<Base locale="fr" title={page.title} description={page.description} canonical={page.slug} jsonld={jsonld}>
+  <section class="hero sec-yellow">
+    <div class="wrap grid">
+      <div class="copy">
+        <nav class="crumbs" aria-label="Breadcrumb">
+          {crumbs.slice(0, -1).map((c) => <><a href={c.path}>{c.name}</a> <span aria-hidden="true">/</span> </>)}
+        </nav>
+        <h1 class="display">{page.h1}</h1>
+        <p class="lead">{page.intro}</p>
+        <div class="ctas">
+          <a class="btn btn-ink" href="#demo-landing">{t.cta.demo}</a>
+          <a class="btn btn-line" href="/tarifs">À partir de 390 DH / mois</a>
+        </div>
+        <p class="proof"><b aria-hidden="true">★★★★★</b> {t.rating(RATING.value, RATING.count)} · Essai gratuit 14 jours · Conforme CNDP</p>
+      </div>
+      <div class="visual"><Pass {...page.pass} /></div>
+    </div>
+  </section>
+
+  <div class="wrap layout">
+    <aside class="toc" aria-label="Sommaire">
+      <p class="toc-h">Sur cette page</p>
+      <ol>
+        {page.sections.map((s, i) => <li><a href={`#s${i}`}>{s.h2}</a></li>)}
+        <li><a href="#lancer">Lancer avec TRYB Loyalty</a></li>
+        <li><a href="#faq">Questions fréquentes</a></li>
+      </ol>
+    </aside>
+    <article class="prose body">
+      {page.sections.map((s, i) => (
+        <section id={`s${i}`}>
+          <h2>{s.h2}</h2>
+          {s.paragraphs.map((p) => <p>{p}</p>)}
+          {s.bullets && <ul>{s.bullets.map((b) => <li>{b}</li>)}</ul>}
+        </section>
+      ))}
+      <aside class="example">
+        <p class="ex-h">{page.example.title}</p>
+        <p>{page.example.text}</p>
+      </aside>
+    </article>
+  </div>
+
+  <section class="sec sec-ink" id="lancer">
+    <div class="wrap">
+      <div class="sec-head"><h2 class="h2">Lancer votre carte avec TRYB Loyalty</h2></div>
+      <ol class="steps">
+        {page.steps.map((s, i) => <li><span class="n" dir="ltr">{i + 1}</span><h3 class="h3">{s.t}</h3><p>{s.d}</p></li>)}
+      </ol>
+    </div>
+  </section>
+
+  <section class="sec" id="faq">
+    <div class="wrap grid-2">
+      <div class="sec-head"><h2 class="h2">Questions fréquentes</h2></div>
+      <div class="faq">{page.faq.map((f, i) => <details open={i === 0}><summary>{f.q}</summary><p>{f.a}</p></details>)}</div>
+    </div>
+  </section>
+
+  {related.length > 0 && (
+    <section class="sec sec-stone">
+      <div class="wrap">
+        <div class="sec-head"><h2 class="h2">À voir aussi</h2></div>
+        <ul class="rel">
+          {related.map((r) => <li><span>{r.kind === 'article' ? 'Article' : r.kind === 'industry' ? 'Secteur' : 'Carte'}</span><a href={r.href}>{r.label}</a></li>)}
+        </ul>
+      </div>
+    </section>
+  )}
+
+  <section class="sec sec-yellow">
+    <div class="wrap grid-2" style="align-items:center">
+      <div style="display:grid;gap:16px">
+        <p class="h2">Essayez gratuitement pendant 14 jours</p>
+        <p class="lead">Sans carte bancaire, puis 60 jours satisfait ou remboursé. Votre carte est prête en moins de 15 minutes.</p>
+      </div>
+      <DemoForm locale="fr" id="demo-landing" source={`landing:${page.slug}`} />
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero { padding-block: clamp(32px, 5vw, 64px); }
+  .grid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, .6fr); gap: 48px; align-items: center; }
+  .copy { display: grid; gap: 20px; }
+  .crumbs { font-size: var(--t-sm); font-weight: 600; }
+  .crumbs a { text-decoration: none; }
+  .crumbs a:hover { text-decoration: underline; }
+  h1 { font-size: clamp(2.2rem, 5vw, 4.2rem); }
+  .ctas { display: flex; flex-wrap: wrap; gap: 12px; }
+  .proof { font-size: var(--t-sm); font-weight: 600; }
+  .visual { display: grid; justify-items: center; }
+  .layout { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 56px; padding-block: 56px 72px; }
+  .toc { position: sticky; top: 100px; align-self: start; border-top: var(--rule); padding-top: 14px; }
+  .toc-h { font-weight: 700; font-size: var(--t-sm); margin-bottom: 10px; }
+  .toc ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; font-size: var(--t-sm); }
+  .toc a { text-decoration: none; color: var(--grey); }
+  .toc a:hover { color: var(--ink); text-decoration: underline; }
+  .body section { scroll-margin-top: 100px; }
+  .body section:first-child h2 { margin-top: 0; }
+  .example { margin-top: 2.2em; border: var(--rule); background: var(--yellow-soft); padding: 20px 22px; display: grid; gap: 8px; box-shadow: 8px 8px 0 var(--ink); }
+  .ex-h { font-weight: 800; font-stretch: 108%; }
+  .steps { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); border-top: 2px solid var(--yellow); }
+  .steps li { padding: 20px 20px 4px 0; display: grid; gap: 10px; align-content: start; }
+  .n { font-weight: 900; font-stretch: 125%; font-size: 2.8rem; line-height: 1; color: var(--yellow); }
+  .steps h3 { color: var(--yellow); }
+  .steps p { color: #d9d9d2; }
+  .faq details { border-top: var(--rule); padding: 16px 0; }
+  .faq details:last-child { border-bottom: var(--rule); }
+  .faq summary { cursor: pointer; font-weight: 700; font-size: var(--t-lg); list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+  .faq summary::after { content: '+'; font-weight: 900; font-size: 1.5rem; line-height: 1; }
+  .faq details[open] summary::after { content: '–'; }
+  .faq p { margin-top: 10px; color: var(--grey); }
+  .rel { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+  .rel li { background: var(--paper); border: var(--rule); padding: 16px; display: grid; gap: 6px; }
+  .rel span { font-size: var(--t-xs); font-weight: 700; color: var(--grey); }
+  .rel a { font-weight: 800; font-stretch: 106%; text-decoration: none; font-size: var(--t-lg); line-height: 1.2; }
+  .rel a:hover { text-decoration: underline; }
+  @media (max-width: 900px) {
+    .grid { grid-template-columns: 1fr; }
+    .layout { grid-template-columns: 1fr; gap: 24px; }
+    .toc { position: static; }
+  }
+</style>

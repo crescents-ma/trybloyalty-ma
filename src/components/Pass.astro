@@ -1,0 +1,31 @@
+---
+// Static wallet pass mock (used on landing pages and hubs).
+interface Props { shop: string; label: string; value: string; stamps?: number; color: string; size?: 'lg' | 'sm' }
+const { shop, label, value, stamps, color, size = 'lg' } = Astro.props;
+---
+<div class={`pass ${size}`} style={`--bg:${color}`} dir="ltr" aria-hidden="true">
+  <div class="row"><span class="shop"><i>{shop.charAt(0)}</i>{shop}</span><span class="kv"><small>{label}</small><b>{value}</b></span></div>
+  {typeof stamps === 'number' && (
+    <div class="stamps">{Array.from({ length: 10 }, (_, i) => <span class={i < stamps ? 'on' : ''}></span>)}</div>
+  )}
+  {size === 'lg' && (
+    <div class="qr"><svg viewBox="0 0 21 21" shape-rendering="crispEdges"><path fill="#141414" d="M0 0h7v7H0zM1 1v5h5V1zM2 2h3v3H2zM14 0h7v7h-7zM15 1v5h5V1zM16 2h3v3h-3zM0 14h7v7H0zM1 15v5h5v-5zM2 16h3v3H2zM8 0h2v2H8zM11 1h2v3h-2zM8 4h2v2H8zM9 8h3v2H9zM13 8h2v3h-2zM8 11h2v2H8zM16 9h3v2h-3zM11 12h3v2h-3zM15 12h2v3h-2zM18 13h3v2h-3zM8 15h3v2H8zM12 16h2v3h-2zM16 17h3v2h-3zM9 19h2v2H9zM19 19h2v2h-2zM0 9h2v2H0zM3 8h3v2H3zM5 11h2v2H5z"/></svg></div>
+  )}
+</div>
+<style>
+  .pass { background: var(--bg); color: #fff; border-radius: 18px; padding: 18px; display: grid; gap: 16px; font-family: var(--f-sans); box-shadow: 12px 12px 0 var(--ink); border: 2px solid var(--ink); }
+  .pass.lg { width: min(340px, 86vw); }
+  .pass.sm { padding: 14px; gap: 10px; box-shadow: none; border-radius: 12px; }
+  .row { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+  .shop { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: .95rem; }
+  .shop i { width: 28px; height: 28px; border-radius: 50%; background: var(--yellow); color: var(--ink); display: grid; place-items: center; font-style: normal; font-weight: 900; font-size: 13px; }
+  .kv { display: grid; text-align: right; }
+  .kv small { font-size: 10px; letter-spacing: .06em; opacity: .75; font-weight: 600; }
+  .kv b { font-weight: 900; font-stretch: 118%; font-size: 1.35rem; color: var(--yellow); line-height: 1.05; }
+  .sm .kv b { font-size: 1.1rem; }
+  .stamps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+  .stamps span { aspect-ratio: 1; border: 2px dashed rgba(240,238,46,.55); border-radius: 50%; }
+  .stamps span.on { border: 0; border-radius: 0; background: var(--yellow); clip-path: polygon(50% 0,61% 23%,85% 15%,77% 39%,100% 50%,77% 61%,85% 85%,61% 77%,50% 100%,39% 77%,15% 85%,23% 61%,0 50%,23% 39%,15% 15%,39% 23%); }
+  .qr { width: 96px; height: 96px; margin: 0 auto; background: #fff; border-radius: 10px; padding: 8px; }
+  .qr svg { display: block; width: 100%; height: 100%; }
+</style>

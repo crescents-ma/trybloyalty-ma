@@ -1,0 +1,10 @@
+---
+// Root-level French landing pages: the pillar page and the 8 card types.
+import LandingPage from '../templates/LandingPage.astro';
+import { typePages } from '../data/landing/types-pages';
+export function getStaticPaths() {
+  return typePages.map((p) => ({ params: { landing: p.slug.slice(1) }, props: { page: p } }));
+}
+const { page } = Astro.props;
+---
+<LandingPage page={page} />
