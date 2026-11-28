@@ -3,19 +3,26 @@ import Base from '../layouts/Base.astro';
 import Pass from '../components/Pass.astro';
 import DemoForm from '../components/DemoForm.astro';
 import { productRating, breadcrumb, faq } from '../lib/schema';
-import { RATING } from '../i18n/config';
+import { RATING, LOCALE_ORDER, path, type Locale } from '../i18n/config';
 import { ui } from '../i18n/ui';
-import { linkFor, HUBS } from '../data/landing';
+import { lui } from '../i18n/landing-ui';
+import { linkFor, landingAlternates, HUB_KEYS } from '../data/landing';
+import { landingPath } from '../data/landing/slugs';
 import type { LandingPage } from '../data/landing/types';
 
-interface Props { page: LandingPage }
-const { page } = Astro.props;
-const t = ui('fr');
-const hub = page.kind === 'industry' ? HUBS.industries : HUBS.types;
+interface Props { page: LandingPage; locale: Locale }
+const { page, locale } = Astro.props;
+const t = ui(locale);
+const L = lui(locale);
+const key = page.key ?? page.slug;
+const hubKey = page.kind === 'industry' ? HUB_KEYS.industries : HUB_KEYS.types;
+const hubLabel = page.kind === 'industry' ? L.industriesHub.label : L.typesHub.label;
+const home = { name: t.breadcrumbHome, path: path('home', locale) };
 const crumbs = page.kind === 'pillar'
-  ? [{ name: 'Accueil', path: '/' }, { name: page.h1, path: page.slug }]
-  : [{ name: 'Accueil', path: '/' }, { name: hub.label, path: hub.path }, { name: page.h1, path: page.slug }];
-const related = page.related.map(linkFor).filter(Boolean) as { href: string; label: string; kind: string }[];
+  ? [home, { name: page.h1, path: page.slug }]
+  : [home, { name: hubLabel, path: landingPath(hubKey, locale) }, { name: page.h1, path: page.slug }];
+const related = page.related.map((s) => linkFor(s, locale)).filter(Boolean) as { href: string; label: string; kind: string }[];
+const switchLinks = Object.fromEntries(LOCALE_ORDER.map((l) => [l, landingPath(key, l)]));
 const jsonld = [
   productRating,
   breadcrumb(crumbs),
@@ -24,11 +31,12 @@ const jsonld = [
     '@context': 'https://schema.org', '@type': 'Service',
     name: page.h1, serviceType: page.keyword, areaServed: 'MA', description: page.description,
     provider: { '@id': 'https://trybloyalty.ma/#organization' },
-    offers: { '@type': 'Offer', priceCurrency: 'MAD', price: '390', description: 'À partir de 390 DH par mois, essai gratuit de 14 jours' },
+    offers: { '@type': 'Offer', priceCurrency: 'MAD', price: '390', description: L.offer },
   },
 ];
+const kindLabel = (k: string) => (L.kinds as Record<string, string>)[k] ?? L.kinds.type;
 ---
-<Base locale="fr" title={page.title} description={page.description} canonical={page.slug} jsonld={jsonld}>
+<Base locale={locale} title={page.title} description={page.description} canonical={page.slug} jsonld={jsonld} alts={landingAlternates(key)} switchLinks={switchLinks}>
   <section class="hero sec-yellow">
     <div class="wrap grid">
       <div class="copy">
@@ -39,21 +47,21 @@ const jsonld = [
         <p class="lead">{page.intro}</p>
         <div class="ctas">
           <a class="btn btn-ink" href="#demo-landing">{t.cta.demo}</a>
-          <a class="btn btn-line" href="/tarifs">À partir de 390 DH / mois</a>
+          <a class="btn btn-line" href={path('pricing', locale)}>{L.fromPrice}</a>
         </div>
-        <p class="proof"><b aria-hidden="true">★★★★★</b> {t.rating(RATING.value, RATING.count)} · Essai gratuit 14 jours · Conforme CNDP</p>
+        <p class="proof"><b aria-hidden="true">★★★★★</b> {t.rating(RATING.value, RATING.count)} · {L.trial14} · {L.cndp}</p>
       </div>
       <div class="visual"><Pass {...page.pass} /></div>
     </div>
   </section>
 
   <div class="wrap layout">
-    <aside class="toc" aria-label="Sommaire">
-      <p class="toc-h">Sur cette page</p>
+    <aside class="toc" aria-label={L.toc}>
+      <p class="toc-h">{L.toc}</p>
       <ol>
         {page.sections.map((s, i) => <li><a href={`#s${i}`}>{s.h2}</a></li>)}
-        <li><a href="#lancer">Lancer avec TRYB Loyalty</a></li>
-        <li><a href="#faq">Questions fréquentes</a></li>
+        <li><a href="#lancer">{L.launch}</a></li>
+        <li><a href="#faq">{L.faqH2}</a></li>
       </ol>
     </aside>
     <article class="prose body">
@@ -73,7 +81,7 @@ const jsonld = [
 
   <section class="sec sec-ink" id="lancer">
     <div class="wrap">
-      <div class="sec-head"><h2 class="h2">Lancer votre carte avec TRYB Loyalty</h2></div>
+      <div class="sec-head"><h2 class="h2">{L.launchH2}</h2></div>
       <ol class="steps">
         {page.steps.map((s, i) => <li><span class="n" dir="ltr">{i + 1}</span><h3 class="h3">{s.t}</h3><p>{s.d}</p></li>)}
       </ol>
@@ -82,7 +90,7 @@ const jsonld = [
 
   <section class="sec" id="faq">
     <div class="wrap grid-2">
-      <div class="sec-head"><h2 class="h2">Questions fréquentes</h2></div>
+      <div class="sec-head"><h2 class="h2">{L.faqH2}</h2></div>
       <div class="faq">{page.faq.map((f, i) => <details open={i === 0}><summary>{f.q}</summary><p>{f.a}</p></details>)}</div>
     </div>
   </section>
@@ -90,9 +98,9 @@ const jsonld = [
   {related.length > 0 && (
     <section class="sec sec-stone">
       <div class="wrap">
-        <div class="sec-head"><h2 class="h2">À voir aussi</h2></div>
+        <div class="sec-head"><h2 class="h2">{L.relatedH2}</h2></div>
         <ul class="rel">
-          {related.map((r) => <li><span>{r.kind === 'article' ? 'Article' : r.kind === 'industry' ? 'Secteur' : 'Carte'}</span><a href={r.href}>{r.label}</a></li>)}
+          {related.map((r) => <li><span>{kindLabel(r.kind)}</span><a href={r.href}>{r.label}</a></li>)}
         </ul>
       </div>
     </section>
@@ -101,10 +109,10 @@ const jsonld = [
   <section class="sec sec-yellow">
     <div class="wrap grid-2" style="align-items:center">
       <div style="display:grid;gap:16px">
-        <p class="h2">Essayez gratuitement pendant 14 jours</p>
-        <p class="lead">Sans carte bancaire, puis 60 jours satisfait ou remboursé. Votre carte est prête en moins de 15 minutes.</p>
+        <p class="h2">{L.trialH2}</p>
+        <p class="lead">{L.trialLead}</p>
       </div>
-      <DemoForm locale="fr" id="demo-landing" source={`landing:${page.slug}`} />
+      <DemoForm locale={locale} id="demo-landing" source={`landing:${page.slug}`} />
     </div>
   </section>
 </Base>
@@ -146,6 +154,7 @@ const jsonld = [
   .rel span { font-size: var(--t-xs); font-weight: 700; color: var(--grey); }
   .rel a { font-weight: 800; font-stretch: 106%; text-decoration: none; font-size: var(--t-lg); line-height: 1.2; }
   .rel a:hover { text-decoration: underline; }
+  [dir='rtl'] .steps li { padding: 20px 0 4px 20px; }
   @media (max-width: 900px) {
     .grid { grid-template-columns: 1fr; }
     .layout { grid-template-columns: 1fr; gap: 24px; }

@@ -1,5 +1,7 @@
 # trybloyalty.ma
 
+> **Read [AGENTS.md](AGENTS.md) before changing anything:** every addition must be translated into all five languages, and existing URLs must keep their SEO.
+
 Website of TRYB Loyalty for the Moroccan market. Static site built with [Astro](https://astro.build), deployed on Vercel.
 
 ## Languages and URLs

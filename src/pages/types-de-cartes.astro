@@ -1,12 +1,4 @@
 ---
 import HubPage from '../templates/HubPage.astro';
-import { typePages } from '../data/landing/types-pages';
-const pillar = typePages.find((p) => p.kind === 'pillar');
-const pages = typePages.filter((p) => p.kind === 'type');
 ---
-<HubPage path="/types-de-cartes" crumb="Types de cartes"
-  title="Types de cartes de fidélité digitales | TRYB Loyalty"
-  description="Tampons, cashback, abonnement, points, remise, multipass, coupon ou carte cadeau : comparez les 8 cartes de fidélité digitales TRYB Loyalty au Maroc."
-  h1="Les 8 types de cartes de fidélité digitales"
-  intro="Chaque commerce a sa mécanique idéale. Choisissez la carte qui correspond à votre panier moyen et à la fréquence de visite de vos clients, dans Apple Wallet et Google Wallet."
-  pages={pages} pillar={pillar} />
+<HubPage locale="fr" hub="types" />

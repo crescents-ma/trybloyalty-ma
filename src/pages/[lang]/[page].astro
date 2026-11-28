@@ -1,28 +1,36 @@
 ---
-// Translated versions of the core pages, at the localized slugs defined in ROUTES.
+// Translated pages with two path segments (/en/pricing, /es/tarjeta-de-sellos, /ar/types-de-cartes…):
+// core pages, card-type landing pages and the two hubs.
 import ProductPage from '../../templates/ProductPage.astro';
 import UseCasesPage from '../../templates/UseCasesPage.astro';
 import PricingPage from '../../templates/PricingPage.astro';
 import ContactPage from '../../templates/ContactPage.astro';
 import CndpPage from '../../templates/CndpPage.astro';
+import LandingPage from '../../templates/LandingPage.astro';
+import HubPage from '../../templates/HubPage.astro';
 import { ROUTES, TRANSLATED, type Locale, type PageKey } from '../../i18n/config';
+import { BY_LOCALE, HUB_KEYS } from '../../data/landing';
+import { landingPath } from '../../data/landing/slugs';
 
 const TEMPLATES = { product: ProductPage, useCases: UseCasesPage, pricing: PricingPage, contact: ContactPage, cndp: CndpPage } as const;
 
 export function getStaticPaths() {
-  const out: { params: { lang: string; page: string }; props: { key: 'product' | 'useCases' | 'pricing' | 'contact' | 'cndp' } }[] = [];
-  for (const key of ['product', 'useCases', 'pricing', 'contact', 'cndp'] as const) {
-    for (const l of TRANSLATED) {
+  const out: { params: { lang: string; page: string }; props: Record<string, unknown> }[] = [];
+  const split = (p: string) => { const [, lang, page] = p.split('/'); return { lang, page }; };
+  for (const l of TRANSLATED) {
+    for (const key of ['product', 'useCases', 'pricing', 'contact', 'cndp'] as const) {
       const p = ROUTES[key as PageKey].local[l];
-      if (!p) continue;
-      const [, lang, page] = p.split('/');
-      out.push({ params: { lang, page }, props: { key } });
+      if (p) out.push({ params: split(p), props: { kind: 'core', key } });
     }
+    for (const page of BY_LOCALE[l].types) out.push({ params: split(page.slug), props: { kind: 'landing', page } });
+    for (const hub of ['types', 'industries'] as const) out.push({ params: split(landingPath(HUB_KEYS[hub], l)), props: { kind: 'hub', hub } });
   }
   return out;
 }
 const { lang } = Astro.params as { lang: Locale };
-const { key } = Astro.props;
-const T = TEMPLATES[key];
+const props = Astro.props as any;
+const T = props.kind === 'core' ? TEMPLATES[props.key as keyof typeof TEMPLATES] : null;
 ---
-<T locale={lang} />
+{props.kind === 'core' && T && <T locale={lang} />}
+{props.kind === 'landing' && <LandingPage page={props.page} locale={lang} />}
+{props.kind === 'hub' && <HubPage locale={lang} hub={props.hub} />}
