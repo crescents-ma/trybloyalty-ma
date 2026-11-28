@@ -1,0 +1,107 @@
+---
+import { LOCALES, LOCALE_ORDER, ROUTES, path, CONTACT, type Locale, type PageKey } from '../i18n/config';
+import { ui } from '../i18n/ui';
+import Logo from './Logo.astro';
+
+interface Props { locale: Locale; pageKey?: PageKey; tone?: 'yellow' | 'paper' }
+const { locale, pageKey, tone = 'yellow' } = Astro.props;
+const t = ui(locale);
+const nav = [
+  { key: 'product' as PageKey, label: t.nav.product },
+  { key: 'useCases' as PageKey, label: t.nav.useCases },
+  { key: 'pricing' as PageKey, label: t.nav.pricing },
+  { key: 'news' as PageKey, label: t.nav.news },
+  { key: 'contact' as PageKey, label: t.nav.contact },
+];
+// language switcher keeps the visitor on the same page when a translation exists
+const langLinks = LOCALE_ORDER.map((l) => ({
+  l,
+  href: (pageKey && ROUTES[pageKey].local[l]) || ROUTES.home.local[l]!,
+  info: LOCALES[l],
+}));
+const current = Astro.url.pathname.replace(/\/$/, '') || '/';
+---
+<header class={`site-header tone-${tone}`}>
+  <div class="wrap bar">
+    <a class="brand" href={path('home', locale)} aria-label="TRYB Loyalty"><Logo /></a>
+    <nav class="primary" aria-label={t.menu}>
+      <ul>
+        {nav.map((n) => {
+          const href = path(n.key, locale);
+          return <li><a href={href} aria-current={current === href ? 'page' : undefined}>{n.label}</a></li>;
+        })}
+      </ul>
+    </nav>
+    <div class="tools">
+      <details class="lang">
+        <summary><span class="sr-only">{t.lang}: </span>{LOCALES[locale].short}</summary>
+        <ul>
+          {langLinks.map((x) => (
+            <li><a href={x.href} hreflang={x.info.hreflang} lang={x.info.htmlLang} aria-current={x.l === locale ? 'true' : undefined}>{x.info.name}</a></li>
+          ))}
+        </ul>
+      </details>
+      <a class="login" href={`${CONTACT.app}?lang=fr`} rel="nofollow">{t.nav.login}</a>
+      <a class="btn btn-ink cta" href={`${path('home', locale)}#demo`.replace('//#', '/#')}>{t.cta.demo}</a>
+      <button class="burger" type="button" aria-expanded="false" aria-controls="mnav"><span class="sr-only">{t.menu}</span><i></i><i></i></button>
+    </div>
+  </div>
+  <div class="mnav" id="mnav" hidden>
+    <div class="wrap">
+      <ul>
+        {nav.map((n) => <li><a href={path(n.key, locale)}>{n.label}</a></li>)}
+        <li><a href={`${CONTACT.app}?lang=fr`} rel="nofollow">{t.nav.login}</a></li>
+      </ul>
+      <a class="btn btn-ink" href={`${path('home', locale)}#demo`.replace('//#', '/#')}>{t.cta.demo}</a>
+    </div>
+  </div>
+</header>
+
+<script>
+  const b = document.querySelector<HTMLButtonElement>('.burger');
+  const m = document.getElementById('mnav');
+  b?.addEventListener('click', () => {
+    const open = b.getAttribute('aria-expanded') === 'true';
+    b.setAttribute('aria-expanded', String(!open));
+    if (m) m.hidden = open;
+  });
+  document.addEventListener('click', (e) => {
+    const d = document.querySelector<HTMLDetailsElement>('.lang');
+    if (d?.open && !d.contains(e.target as Node)) d.open = false;
+  });
+</script>
+
+<style>
+  .site-header { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 50; border-bottom: var(--rule); }
+  .tone-yellow { background: var(--yellow); }
+  .tone-paper { background: var(--paper); }
+  .bar { display: flex; align-items: center; gap: 24px; min-height: 72px; }
+  .brand { display: inline-flex; color: var(--ink); text-decoration: none; flex: none; }
+  .primary { flex: 1; }
+  .primary ul { display: flex; gap: 4px; list-style: none; margin: 0; padding: 0; }
+  .primary a { display: block; padding: 8px 12px; text-decoration: none; font-weight: 600; font-size: var(--t-sm); }
+  .primary a:hover, .primary a[aria-current='page'] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+  .tools { display: flex; align-items: center; gap: 12px; }
+  .login { font-weight: 600; font-size: var(--t-sm); text-decoration: none; }
+  .cta { padding: .7rem 1.1rem; font-size: var(--t-sm); }
+  .lang { position: relative; }
+  .lang summary { list-style: none; cursor: pointer; font-weight: 700; font-size: var(--t-sm); padding: 6px 10px; border: 2px solid var(--ink); min-width: 44px; text-align: center; }
+  .lang summary::-webkit-details-marker { display: none; }
+  .lang ul { position: absolute; inset-inline-end: 0; top: calc(100% + 8px); background: var(--paper); border: var(--rule); list-style: none; margin: 0; padding: 6px; min-width: 160px; box-shadow: 6px 6px 0 var(--ink); }
+  .lang a { display: block; padding: 8px 10px; text-decoration: none; font-weight: 600; }
+  .lang a[aria-current] { background: var(--yellow); }
+  .lang a[lang^='ar'] { font-family: var(--f-ar); }
+  .burger { display: none; width: 44px; height: 44px; border: 2px solid var(--ink); background: transparent; position: relative; cursor: pointer; }
+  .burger i { position: absolute; left: 10px; right: 10px; height: 2px; background: var(--ink); }
+  .burger i:first-of-type { top: 16px; } .burger i:last-of-type { top: 24px; }
+  .mnav { border-top: var(--rule); background: inherit; }
+  .mnav ul { list-style: none; margin: 0; padding: 12px 0; display: grid; }
+  .mnav a { display: block; padding: 12px 0; font-weight: 700; font-size: var(--t-lg); text-decoration: none; border-bottom: 1px solid rgba(0,0,0,.15); }
+  .mnav .btn { width: 100%; margin-block: 8px 20px; }
+  @media (max-width: 1060px) {
+    .primary, .login { display: none; }
+    .burger { display: inline-block; }
+    .bar { justify-content: space-between; }
+  }
+  @media (max-width: 560px) { .cta { display: none; } }
+</style>

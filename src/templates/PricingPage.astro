@@ -1,0 +1,62 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Pricing from '../components/Pricing.astro';
+import DemoForm from '../components/DemoForm.astro';
+import { copy } from '../i18n/pages';
+import { ui } from '../i18n/ui';
+import { path, CONTACT, type Locale } from '../i18n/config';
+import { productRating, breadcrumb } from '../lib/schema';
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const c = copy(locale).pricing;
+const t = ui(locale);
+const p = path('pricing', locale);
+const jsonld = [productRating, breadcrumb([{ name: t.breadcrumbHome, path: path('home', locale) }, { name: t.nav.pricing, path: p }])];
+---
+<Base locale={locale} title={c.meta.title} description={c.meta.description} canonical={p} pageKey="pricing" jsonld={jsonld}>
+  <PageHero locale={locale} h1={c.h1} intro={c.sub} crumb={t.nav.pricing}>
+    <p class="trial">{c.trial}</p>
+  </PageHero>
+  <section class="sec">
+    <div class="wrap"><Pricing block={c.block} locale={locale} ctaHref="#demo-pricing" /></div>
+  </section>
+  <section class="sec sec-stone">
+    <div class="wrap">
+      <div class="sec-head"><h2 class="h2">{c.compareTitle}</h2></div>
+      <div class="tbl">
+        <table>
+          <thead><tr><th scope="col"></th>{c.block.plans.map((pl) => <th scope="col">{pl.name}</th>)}</tr></thead>
+          <tbody>{c.rows.map((r) => <tr><th scope="row">{r.label}</th>{r.values.map((v) => <td>{v}</td>)}</tr>)}</tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-head"><h2 class="h2">{c.included.h2}</h2></div>
+      <div class="grid-3">{c.included.items.map((it) => <div><h3 class="h3">{it.t}</h3><p class="muted">{it.d}</p></div>)}</div>
+    </div>
+  </section>
+  <section class="sec sec-yellow">
+    <div class="wrap grid-2" style="align-items:center">
+      <div style="display:grid;gap:16px">
+        <h2 class="display" style="font-size:clamp(2.2rem,5vw,4.2rem)">{c.managed.h2}</h2>
+        <p class="lead"><strong>{c.managed.q}</strong></p>
+        <p>{c.managed.d}</p>
+        <a class="link" href={`https://wa.me/${CONTACT.whatsapp}`} rel="noopener" target="_blank">{t.cta.whatsapp}</a>
+      </div>
+      <DemoForm locale={locale} id="demo-pricing" source="pricing" />
+    </div>
+  </section>
+</Base>
+<style>
+  .trial { max-width: 70ch; font-weight: 500; }
+  .tbl { overflow-x: auto; border: var(--rule); background: var(--paper); }
+  table { border-collapse: collapse; width: 100%; min-width: 640px; font-variant-numeric: tabular-nums; }
+  th, td { padding: 14px 16px; border-bottom: 1px solid #d8d8cf; text-align: center; }
+  thead th { background: var(--ink); color: var(--yellow); font-weight: 800; font-stretch: 110%; }
+  tbody th { text-align: start; font-weight: 600; }
+  tbody tr:last-child > * { border-bottom: 0; }
+  td { font-weight: 700; }
+</style>

@@ -1,0 +1,70 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { LOCALES, alternates, abs, type Locale, type PageKey } from '../i18n/config';
+import { ui } from '../i18n/ui';
+
+interface Props {
+  locale: Locale;
+  title: string;
+  description?: string | null;
+  canonical: string;            // path, e.g. "/produit"
+  pageKey?: PageKey;            // enables hreflang alternates
+  robots?: string | null;
+  ogTitle?: string | null;
+  ogDescription?: string | null;
+  ogImage?: string | null;
+  ogType?: 'website' | 'article';
+  jsonld?: unknown[];
+  headerTone?: 'yellow' | 'paper';
+}
+
+const { locale, title, description, canonical, pageKey, robots, ogTitle, ogDescription, ogImage, ogType = 'website', jsonld = [], headerTone = 'yellow' } = Astro.props;
+const L = LOCALES[locale];
+const t = ui(locale);
+const canonicalUrl = abs(canonical);
+const alts = pageKey ? alternates(pageKey) : [];
+const image = abs(ogImage || '/images/og/home.png');
+---
+<!doctype html>
+<html lang={L.htmlLang} dir={L.dir}>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>{title}</title>
+  {description && <meta name="description" content={description} />}
+  {robots && <meta name="robots" content={robots} />}
+  <link rel="canonical" href={canonicalUrl} />
+  {alts.map((a) => <link rel="alternate" hreflang={a.hreflang} href={a.href} />)}
+  <meta property="og:type" content={ogType} />
+  <meta property="og:site_name" content="TRYB Loyalty" />
+  <meta property="og:locale" content={L.ogLocale} />
+  <meta property="og:url" content={canonicalUrl} />
+  <meta property="og:title" content={ogTitle || title} />
+  {(ogDescription || description) && <meta property="og:description" content={ogDescription || description} />}
+  <meta property="og:image" content={image} />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={ogTitle || title} />
+  {(ogDescription || description) && <meta name="twitter:description" content={ogDescription || description} />}
+  <meta name="twitter:image" content={image} />
+  <meta name="theme-color" content="#f0ee2e" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="preload" href="/fonts/archivo-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin />
+  {L.dir === 'rtl' && <link rel="preload" href="/fonts/readex-pro-arabic-wght-normal.woff2" as="font" type="font/woff2" crossorigin />}
+  {jsonld.map((j) => <script type="application/ld+json" set:html={JSON.stringify(j)} />)}
+  <slot name="head" />
+</head>
+<body>
+  <a class="sr-only skip" href="#main">{t.skip}</a>
+  <Header locale={locale} pageKey={pageKey} tone={headerTone} />
+  <main id="main">
+    <slot />
+  </main>
+  <Footer locale={locale} />
+  <style>
+    .skip:focus { position: fixed; inset-block-start: 8px; inset-inline-start: 8px; width: auto; height: auto; clip: auto; z-index: 100; background: var(--ink); color: var(--yellow); padding: 10px 14px; }
+  </style>
+</body>
+</html>

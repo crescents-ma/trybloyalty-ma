@@ -1,0 +1,95 @@
+---
+// Hero object: a phone wallet holding loyalty passes. The top pass uses zellige-star stamps
+// the visitor can add; a push notification slides in on a loop, and on the 10th stamp.
+import { ui } from '../i18n/ui';
+import type { Locale } from '../i18n/config';
+interface Props { locale: Locale; start?: number }
+const { locale, start = 7 } = Astro.props;
+const t = ui(locale);
+const total = 10;
+---
+<div class="demo" data-start={start} data-total={total}>
+  <div class="phone">
+    <div class="screen">
+      <div class="notif" role="status" aria-live="polite">
+        <i aria-hidden="true">TRYB</i>
+        <div><b>{t.phone.notifTitle}</b><span class="nb" data-loop={t.phone.notifBody} data-done={t.phone.notifReward}>{t.phone.notifBody}</span></div>
+      </div>
+      <div class="pass main">
+        <div class="row"><div class="shop"><i aria-hidden="true">Z</i>{t.phone.shop}</div><div class="kv end"><small>{t.phone.rewardLabel}</small><span>{t.phone.rewardValue}</span></div></div>
+        <div class="stamps" aria-hidden="true">
+          {Array.from({ length: total }, (_, i) => <span class={`st${i < start ? ' on' : ''}`}></span>)}
+        </div>
+        <div class="row"><div class="kv"><small>{t.phone.client}</small><span>Salma B.</span></div><div class="kv end"><small>{t.phone.stamps}</small><span class="count" dir="ltr">{start} / {total}</span></div></div>
+        <div class="qr" aria-hidden="true"><svg viewBox="0 0 21 21" shape-rendering="crispEdges"><path fill="#141414" d="M0 0h7v7H0zM1 1v5h5V1zM2 2h3v3H2zM14 0h7v7h-7zM15 1v5h5V1zM16 2h3v3h-3zM0 14h7v7H0zM1 15v5h5v-5zM2 16h3v3H2zM8 0h2v2H8zM11 1h2v3h-2zM8 4h2v2H8zM9 8h3v2H9zM13 8h2v3h-2zM8 11h2v2H8zM16 9h3v2h-3zM11 12h3v2h-3zM15 12h2v3h-2zM18 13h3v2h-3zM8 15h3v2H8zM12 16h2v3h-2zM16 17h3v2h-3zM9 19h2v2H9zM19 19h2v2h-2zM0 9h2v2H0zM3 8h3v2H3zM5 11h2v2H5z"/></svg></div>
+        <div class="reward" hidden>{t.phone.reward}</div>
+      </div>
+      <div class="pass mini" style="--bg:#7a1f3d"><div class="row"><div class="shop"><i aria-hidden="true">B</i>Barber Hassan</div><div class="kv end"><small>PASS</small><span dir="ltr">3 / 5</span></div></div></div>
+      <div class="pass mini" style="--bg:#23408e"><div class="row"><div class="shop"><i aria-hidden="true">P</i>Pharmacie Atlas</div><div class="kv end"><small>CASHBACK</small><span dir="ltr">42 DH</span></div></div></div>
+    </div>
+  </div>
+  <button class="add" type="button" data-add={t.phone.addStamp} data-reset={t.phone.reset}>{t.phone.addStamp}</button>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('.demo').forEach((demo) => {
+    const total = Number(demo.dataset.total);
+    let n = Number(demo.dataset.start);
+    const stamps = demo.querySelectorAll('.st');
+    const count = demo.querySelector('.count')!;
+    const reward = demo.querySelector<HTMLElement>('.reward')!;
+    const notif = demo.querySelector<HTMLElement>('.notif')!;
+    const nb = demo.querySelector<HTMLElement>('.nb')!;
+    const btn = demo.querySelector<HTMLButtonElement>('.add')!;
+    const render = () => {
+      stamps.forEach((s, i) => s.classList.toggle('on', i < n));
+      count.textContent = `${n} / ${total}`;
+      const done = n >= total;
+      reward.hidden = !done;
+      nb.textContent = done ? nb.dataset.done! : nb.dataset.loop!;
+      notif.classList.toggle('pinned', done);
+      btn.textContent = done ? btn.dataset.reset! : btn.dataset.add!;
+    };
+    btn.addEventListener('click', () => {
+      n = n >= total ? 0 : n + 1;
+      const s = stamps[n - 1] as HTMLElement | undefined;
+      render();
+      if (s) { s.classList.remove('pop'); void s.offsetWidth; s.classList.add('pop'); }
+    });
+  });
+</script>
+
+<style>
+  .demo { display: grid; justify-items: center; gap: 18px; }
+  .phone { width: min(300px, 80vw); aspect-ratio: 9 / 18.6; background: var(--ink); border-radius: 46px; padding: 12px; box-shadow: 14px 14px 0 rgba(20,20,20,.18); position: relative; }
+  .phone::before { content: ''; position: absolute; top: 20px; left: 50%; translate: -50% 0; width: 84px; height: 22px; border-radius: 12px; background: var(--ink); z-index: 3; }
+  .screen { width: 100%; height: 100%; border-radius: 36px; background: #efefea; overflow: hidden; position: relative; display: grid; align-content: start; gap: 10px; padding: 56px 12px 12px; direction: ltr; }
+  .notif { position: absolute; z-index: 4; top: 12px; left: 10px; right: 10px; background: rgba(255,255,255,.97); border-radius: 18px; padding: 10px 12px; display: grid; grid-template-columns: 30px 1fr; gap: 10px; align-items: center; font-size: 12.5px; line-height: 1.35; box-shadow: 0 10px 24px rgba(0,0,0,.18); transform: translateY(-150%); animation: slide 7s 1.2s infinite; font-family: var(--f); }
+  :global([dir='rtl']) .notif { direction: rtl; }
+  .notif i { width: 30px; height: 30px; border-radius: 8px; background: var(--pass); color: var(--yellow); display: grid; place-items: center; font-style: normal; font-weight: 900; font-size: 9px; letter-spacing: .02em; }
+  .notif b { display: block; }
+  .notif.pinned { animation: none; transform: none; }
+  @keyframes slide { 0%, 30% { transform: translateY(-150%); } 38%, 86% { transform: translateY(0); } 94%, 100% { transform: translateY(-150%); } }
+  .pass { background: var(--bg, var(--pass)); color: #fff; border-radius: 14px; padding: 12px 12px 14px; display: grid; gap: 10px; position: relative; font-family: var(--f-sans); }
+  .pass.mini { padding: 12px; }
+  .row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .shop { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 13.5px; }
+  :global([dir='rtl']) .shop { font-family: var(--f); }
+  .shop i { width: 26px; height: 26px; border-radius: 50%; background: var(--yellow); color: var(--ink); display: grid; place-items: center; font-style: normal; font-size: 12px; font-weight: 900; }
+  .kv { display: grid; font-size: 13px; font-weight: 600; }
+  .kv.end { text-align: right; }
+  .kv small { font-size: 9px; letter-spacing: .06em; opacity: .7; font-weight: 600; }
+  :global([dir='rtl']) .kv { font-family: var(--f); }
+  .stamps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 7px; }
+  .st { aspect-ratio: 1; border: 2px dashed rgba(240,238,46,.55); border-radius: 50%; transition: background .2s; }
+  .st.on { border: 0; border-radius: 0; background: var(--yellow); clip-path: polygon(50% 0,61% 23%,85% 15%,77% 39%,100% 50%,77% 61%,85% 85%,61% 77%,50% 100%,39% 77%,15% 85%,23% 61%,0 50%,23% 39%,15% 15%,39% 23%); }
+  .st.pop { animation: pop .35s ease-out; }
+  @keyframes pop { 0% { transform: scale(.2) rotate(-45deg); } 70% { transform: scale(1.15) rotate(8deg); } 100% { transform: scale(1) rotate(0); } }
+  .qr { width: 84px; height: 84px; margin: 2px auto 0; border-radius: 8px; background: #fff; padding: 7px; }
+  .qr svg { display: block; width: 100%; height: 100%; }
+  .reward { position: absolute; inset: 0; border-radius: 14px; background: var(--yellow); color: var(--ink); display: grid; place-items: center; text-align: center; padding: 18px; font-weight: 900; font-stretch: 118%; font-size: 26px; line-height: 1; font-family: var(--f); }
+  .add { background: var(--paper); border: 2px solid var(--ink); padding: 10px 18px; font-weight: 700; cursor: pointer; display: inline-flex; gap: 8px; align-items: center; }
+  .add::before { content: ''; width: 14px; height: 14px; background: var(--ink); clip-path: polygon(50% 0,61% 23%,85% 15%,77% 39%,100% 50%,77% 61%,85% 85%,61% 77%,50% 100%,39% 77%,15% 85%,23% 61%,0 50%,23% 39%,15% 15%,39% 23%); }
+  .add:hover { background: var(--ink); color: var(--yellow); }
+  .add:hover::before { background: var(--yellow); }
+</style>

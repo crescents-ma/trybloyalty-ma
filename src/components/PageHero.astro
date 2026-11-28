@@ -1,0 +1,24 @@
+---
+import type { Locale } from '../i18n/config';
+import { path } from '../i18n/config';
+import { ui } from '../i18n/ui';
+interface Props { locale: Locale; h1: string; intro?: string; crumb: string }
+const { locale, h1, intro, crumb } = Astro.props;
+const t = ui(locale);
+---
+<section class="ph sec-yellow">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href={path('home', locale)}>{t.breadcrumbHome}</a> <span aria-hidden="true">/</span> <span>{crumb}</span></nav>
+    <h1 class="display">{h1}</h1>
+    {intro && <p class="lead">{intro}</p>}
+    <slot />
+  </div>
+</section>
+<style>
+  .ph { padding-block: clamp(32px, 5vw, 64px); border-bottom: var(--rule); }
+  .ph .wrap { display: grid; gap: 20px; }
+  .crumbs { font-size: var(--t-sm); font-weight: 600; }
+  .crumbs a { text-decoration: none; }
+  .crumbs a:hover { text-decoration: underline; }
+  h1 { font-size: clamp(2.4rem, 6vw, 5.2rem); max-width: 18ch; }
+</style>

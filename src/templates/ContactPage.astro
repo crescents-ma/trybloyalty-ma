@@ -1,0 +1,74 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { copy } from '../i18n/pages';
+import { ui } from '../i18n/ui';
+import { path, CONTACT, LEGAL, type Locale } from '../i18n/config';
+import { productRating, breadcrumb, organization } from '../lib/schema';
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const c = copy(locale).contact;
+const t = ui(locale);
+const f = t.form;
+const p = path('contact', locale);
+const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT || '';
+const jsonld = [productRating, organization, breadcrumb([{ name: t.breadcrumbHome, path: path('home', locale) }, { name: t.nav.contact, path: p }])];
+---
+<Base locale={locale} title={c.meta.title} description={c.meta.description} canonical={p} pageKey="contact" jsonld={jsonld}>
+  <PageHero locale={locale} h1={c.h1} intro={c.intro} crumb={t.nav.contact} />
+  <section class="sec">
+    <div class="wrap grid-2">
+      <div class="info">
+        <h2 class="h2">{c.call}</h2>
+        <ul>
+          {CONTACT.phones.map((ph, i) => <li><a href={`tel:${CONTACT.phonesTel[i]}`} dir="ltr">{ph}</a></li>)}
+          <li><a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></li>
+          <li><a href={`https://wa.me/${CONTACT.whatsapp}`} rel="noopener" target="_blank">{t.cta.whatsapp}</a></li>
+        </ul>
+        <p class="muted">Tanger, Maroc</p>
+      </div>
+      <form class="cform" data-endpoint={endpoint} data-wa={CONTACT.whatsapp} novalidate>
+        <label>{f.name}<input id="c-name" name="name" autocomplete="name" required /></label>
+        <label>{f.email}<input id="c-email" name="email" type="email" autocomplete="email" dir="ltr" required /></label>
+        <label>{f.phone}<input id="c-phone" name="phone" type="tel" autocomplete="tel" dir="ltr" /></label>
+        <label>{c.subjectLabel}<select id="c-subject" name="subject">{c.subjects.map((s) => <option>{s}</option>)}</select></label>
+        <label>{c.message}<textarea id="c-message" name="message" rows="5" required></textarea></label>
+        <button class="btn btn-ink" type="submit">{c.send}</button>
+        <p class="consent">{f.consent} <a href={LEGAL.privacy}>{f.privacy}</a> · <a href={LEGAL.terms}>{f.terms}</a>.</p>
+        <p class="msg" role="status" aria-live="polite" data-ok={f.sent} data-err={f.error} data-req={f.required}></p>
+      </form>
+    </div>
+  </section>
+</Base>
+<script>
+  const form = document.querySelector<HTMLFormElement>('.cform');
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const msg = form.querySelector<HTMLElement>('.msg')!;
+    const miss = [...form.querySelectorAll<HTMLInputElement>('[required]')].find((i) => !i.value.trim());
+    if (miss) { msg.textContent = msg.dataset.req!; miss.focus(); return; }
+    const d = Object.fromEntries(new FormData(form).entries()) as Record<string, string>;
+    d.source = 'contact'; d.page = location.pathname;
+    if (form.dataset.endpoint) {
+      try {
+        const r = await fetch(form.dataset.endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d) });
+        if (!r.ok) throw new Error();
+        msg.textContent = msg.dataset.ok!; form.reset(); return;
+      } catch { msg.textContent = msg.dataset.err!; }
+    }
+    const text = `${d.subject}\n${d.name} (${d.email}${d.phone ? ', ' + d.phone : ''})\n\n${d.message}`;
+    window.open(`https://wa.me/${form.dataset.wa}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
+  });
+</script>
+<style>
+  .info { display: grid; gap: 18px; align-content: start; }
+  .info ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; font-weight: 700; font-size: var(--t-lg); }
+  .info a { text-decoration: none; }
+  .info a:hover { text-decoration: underline; }
+  .cform { border: var(--rule); box-shadow: 10px 10px 0 var(--ink); padding: clamp(20px, 3vw, 32px); display: grid; gap: 14px; }
+  label { display: grid; gap: 6px; font-weight: 600; font-size: var(--t-sm); }
+  input, select, textarea { font: inherit; font-weight: 400; padding: 12px; border: 2px solid var(--ink); border-radius: 0; background: var(--paper); width: 100%; }
+  input:focus, select:focus, textarea:focus { outline: 3px solid var(--yellow); }
+  .consent { font-size: var(--t-xs); color: var(--grey); }
+  .msg { font-weight: 600; min-height: 1.2em; }
+</style>

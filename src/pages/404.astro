@@ -1,0 +1,20 @@
+---
+import Base from '../layouts/Base.astro';
+import posts from '../data/posts.json';
+---
+<Base locale="fr" title="Page introuvable | TRYB Loyalty" canonical="/404" robots="noindex, follow">
+  <section class="sec sec-yellow">
+    <div class="wrap" style="display:grid;gap:20px">
+      <p class="display" style="font-size:clamp(4rem,14vw,10rem)">404</p>
+      <h1 class="h2">Cette page n'existe pas ou a été déplacée.</h1>
+      <p class="lead">Retournez à l'accueil ou lisez notre guide complet sur la carte de fidélité au Maroc.</p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap">
+        <a class="btn btn-ink" href="/">Accueil</a>
+        <a class="btn btn-line" href="/news/tpost/carte-de-fidelite">Guide carte de fidélité</a>
+      </div>
+    </div>
+  </section>
+  <section class="sec"><div class="wrap"><ul class="grid-3" style="list-style:none;margin:0;padding:0">
+    {posts.slice(1, 4).map((p) => <li><a class="h3" href={p.path}>{p.h1}</a></li>)}
+  </ul></div></section>
+</Base>

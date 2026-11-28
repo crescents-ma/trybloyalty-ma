@@ -1,0 +1,28 @@
+---
+// Translated versions of the core pages, at the localized slugs defined in ROUTES.
+import ProductPage from '../../templates/ProductPage.astro';
+import UseCasesPage from '../../templates/UseCasesPage.astro';
+import PricingPage from '../../templates/PricingPage.astro';
+import ContactPage from '../../templates/ContactPage.astro';
+import CndpPage from '../../templates/CndpPage.astro';
+import { ROUTES, TRANSLATED, type Locale, type PageKey } from '../../i18n/config';
+
+const TEMPLATES = { product: ProductPage, useCases: UseCasesPage, pricing: PricingPage, contact: ContactPage, cndp: CndpPage } as const;
+
+export function getStaticPaths() {
+  const out: { params: { lang: string; page: string }; props: { key: 'product' | 'useCases' | 'pricing' | 'contact' | 'cndp' } }[] = [];
+  for (const key of ['product', 'useCases', 'pricing', 'contact', 'cndp'] as const) {
+    for (const l of TRANSLATED) {
+      const p = ROUTES[key as PageKey].local[l];
+      if (!p) continue;
+      const [, lang, page] = p.split('/');
+      out.push({ params: { lang, page }, props: { key } });
+    }
+  }
+  return out;
+}
+const { lang } = Astro.params as { lang: Locale };
+const { key } = Astro.props;
+const T = TEMPLATES[key];
+---
+<T locale={lang} />

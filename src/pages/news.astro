@@ -1,0 +1,50 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { copy } from '../i18n/pages';
+import { productRating, breadcrumb } from '../lib/schema';
+import posts from '../data/posts.json';
+const c = copy('fr').newsMeta;
+const tags = [...new Set(posts.map((p) => p.tag).filter(Boolean))] as string[];
+const jsonld = [
+  productRating,
+  breadcrumb([{ name: 'Accueil', path: '/' }, { name: 'Actualités', path: '/news' }]),
+  { '@context': 'https://schema.org', '@type': 'Blog', name: 'TRYB Loyalty – Actualités', url: 'https://trybloyalty.ma/news', inLanguage: 'fr-MA',
+    blogPost: posts.map((p) => ({ '@type': 'BlogPosting', headline: p.h1, url: `https://trybloyalty.ma${p.path}`, datePublished: p.date?.slice(0, 10) })) },
+];
+const fmt = (d?: string | null) => d ? new Date(d.replace(' ', 'T')).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }) : '';
+---
+<Base locale="fr" title={c.title} description={c.description} canonical="/news" pageKey="news" jsonld={jsonld} ogImage="/images/og/news.png">
+  <PageHero locale="fr" h1={c.h1} intro={c.intro} crumb="Actualités">
+    <ul class="tags">{tags.map((t) => <li>{t}</li>)}</ul>
+  </PageHero>
+  <section class="sec">
+    <div class="wrap">
+      <div class="list">
+        {posts.map((p, i) => (
+          <article class={i === 0 ? 'feat' : ''}>
+            {p.cover && <a href={p.path} tabindex="-1" aria-hidden="true"><img src={p.cover} alt="" loading={i < 3 ? 'eager' : 'lazy'} decoding="async" width="800" height="450" /></a>}
+            <div class="meta"><span>{p.tag}</span> <time datetime={p.date?.slice(0, 10)}>{fmt(p.date)}</time></div>
+            <h2 class="h3"><a href={p.path}>{p.h1}</a></h2>
+            {p.description && <p class="muted">{p.description}</p>}
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>
+<style>
+  .tags { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .tags li { border: 2px solid var(--ink); padding: 4px 12px; font-weight: 600; font-size: var(--t-sm); background: var(--paper); }
+  .list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 28px; }
+  .list article { display: grid; gap: 10px; align-content: start; }
+  .list .feat { grid-column: 1 / -1; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); column-gap: 32px; align-items: center; }
+  .list .feat > a { grid-row: span 4; }
+  .list .feat h2 { font-size: var(--t-2xl); font-weight: 900; font-stretch: 115%; }
+  img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border: var(--rule); display: block; background: var(--stone); }
+  .meta { font-size: var(--t-xs); font-weight: 700; color: var(--grey); display: flex; gap: 12px; flex-wrap: wrap; }
+  h2 a { text-decoration: none; }
+  h2 a:hover { text-decoration: underline; }
+  @media (max-width: 900px) { .list { grid-template-columns: 1fr 1fr; } .list .feat { grid-template-columns: 1fr; } .list .feat > a { grid-row: auto; } }
+  @media (max-width: 600px) { .list { grid-template-columns: 1fr; } }
+</style>

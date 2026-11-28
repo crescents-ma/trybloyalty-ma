@@ -1,0 +1,70 @@
+---
+// Demo request form. If PUBLIC_FORM_ENDPOINT is set (any JSON webhook: CRM, Zapier, Make…),
+// the lead is POSTed there. Otherwise the form opens WhatsApp with the details pre-filled.
+import { ui } from '../i18n/ui';
+import { CONTACT, LEGAL, type Locale } from '../i18n/config';
+interface Props { locale: Locale; id?: string; source?: string }
+const { locale, id = 'demo', source = 'demo' } = Astro.props;
+const t = ui(locale).form;
+const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT || '';
+---
+<form class="demo-form" id={id} data-endpoint={endpoint} data-wa={CONTACT.whatsapp} data-source={source} novalidate>
+  <h2 class="h3">{t.title}</h2>
+  <p class="muted">{t.intro}</p>
+  <div class="fields">
+    <label>{t.name}<input id={`${id}-name`} name="name" autocomplete="name" required /></label>
+    <label>{t.business}<input id={`${id}-business`} name="business" autocomplete="organization" required /></label>
+    <label>{t.phone}<input id={`${id}-phone`} name="phone" type="tel" autocomplete="tel" inputmode="tel" dir="ltr" required /></label>
+    <label>{t.email}<input id={`${id}-email`} name="email" type="email" autocomplete="email" dir="ltr" /></label>
+    <label class="full">{t.city}
+      <select id={`${id}-city`} name="city">
+        {t.cities.map((c) => <option>{c}</option>)}
+        <option>{t.other}</option>
+      </select>
+    </label>
+  </div>
+  <button class="btn btn-ink" type="submit">{t.submit}</button>
+  <p class="consent">{t.consent} <a href={LEGAL.privacy}>{t.privacy}</a> · <a href={LEGAL.terms}>{t.terms}</a>.</p>
+  <p class="msg" role="status" aria-live="polite" data-ok={t.sent} data-err={t.error} data-req={t.required}></p>
+</form>
+
+<script>
+  document.querySelectorAll<HTMLFormElement>('.demo-form').forEach((f) => {
+    f.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const msg = f.querySelector<HTMLElement>('.msg')!;
+      const data = Object.fromEntries(new FormData(f).entries()) as Record<string, string>;
+      const missing = [...f.querySelectorAll<HTMLInputElement>('[required]')].find((i) => !i.value.trim());
+      if (missing) { msg.textContent = msg.dataset.req!; missing.focus(); return; }
+      data.source = f.dataset.source || 'demo';
+      data.page = location.pathname;
+      data.lang = document.documentElement.lang;
+      const ep = f.dataset.endpoint;
+      if (ep) {
+        try {
+          const r = await fetch(ep, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
+          if (!r.ok) throw new Error(String(r.status));
+          msg.textContent = msg.dataset.ok!; f.reset();
+          (window as any).dataLayer?.push({ event: 'generate_lead', form: data.source });
+          return;
+        } catch { msg.textContent = msg.dataset.err!; }
+      }
+      const text = `Demande de démo TRYB Loyalty\nNom: ${data.name}\nCommerce: ${data.business}\nTél: ${data.phone}\nE-mail: ${data.email || '-'}\nVille: ${data.city}`;
+      window.open(`https://wa.me/${f.dataset.wa}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
+      if (!ep) msg.textContent = msg.dataset.ok!;
+    });
+  });
+</script>
+
+<style>
+  .demo-form { background: var(--paper); color: var(--ink); border: var(--rule); box-shadow: 10px 10px 0 var(--ink); padding: clamp(20px, 3vw, 32px); display: grid; gap: 14px; }
+  .fields { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .full { grid-column: 1 / -1; }
+  label { display: grid; gap: 6px; font-weight: 600; font-size: var(--t-sm); }
+  input, select { font: inherit; font-weight: 400; padding: 12px; border: 2px solid var(--ink); background: var(--paper); border-radius: 0; min-width: 0; width: 100%; }
+  input:focus, select:focus { outline: 3px solid var(--yellow); outline-offset: 0; }
+  .btn { width: 100%; }
+  .consent { font-size: var(--t-xs); color: var(--grey); }
+  .msg { font-weight: 600; min-height: 1.2em; }
+  @media (max-width: 520px) { .fields { grid-template-columns: 1fr; } }
+</style>

@@ -1,0 +1,260 @@
+---
+import Base from '../layouts/Base.astro';
+import PhoneDemo from '../components/PhoneDemo.astro';
+import DemoForm from '../components/DemoForm.astro';
+import Pricing from '../components/Pricing.astro';
+import { copy } from '../i18n/pages';
+import { ui } from '../i18n/ui';
+import { path, CONTACT, RATING, LOCALES, type Locale } from '../i18n/config';
+import { productRating, faq, service, organization, website } from '../lib/schema';
+import { PRESS } from '../data/press';
+import posts from '../data/posts.json';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const c = copy(locale).home;
+const pr = copy(locale).pricing;
+const t = ui(locale);
+const home = path('home', locale);
+const demoHref = '#demo';
+const latest = posts.filter((p) => !p.tag?.startsWith('Actus')).slice(0, 3);
+const passColors = ['#1d3b2f', '#7a1f3d', '#23408e', '#141414', '#b34a12', '#4b3fd1', '#0e6a52', '#5a2d82'];
+const jsonld = [
+  productRating,
+  faq(c.faq.items),
+  service('Création et gestion de cartes de fidélité digitales avec Apple Wallet et Google Wallet pour les commerces.'),
+  organization,
+  website(LOCALES[locale].htmlLang),
+];
+---
+<Base locale={locale} title={c.meta.title} description={c.meta.description} ogTitle={c.meta.ogTitle} canonical={home} pageKey="home" jsonld={jsonld}>
+  <!-- HERO -->
+  <section class="hero sec-yellow">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <h1 class="display h1">{c.hero.h1}</h1>
+        <p class="lead sub">{c.hero.sub}</p>
+        <div class="ctas">
+          <a class="btn btn-ink" href={demoHref}>{t.cta.demo}</a>
+          <a class="btn btn-line" href={path('pricing', locale)}>{t.cta.trial}</a>
+        </div>
+        <ul class="proof">
+          <li><b class="stars" aria-hidden="true">★★★★★</b> {t.rating(RATING.value, RATING.count)}</li>
+          <li>{c.hero.customers}</li>
+          <li>{c.hero.cndp}</li>
+        </ul>
+      </div>
+      <PhoneDemo locale={locale} />
+    </div>
+  </section>
+
+  <!-- PRESS -->
+  <section class="press" aria-labelledby="press-h">
+    <div class="wrap press-row">
+      <h2 id="press-h" class="press-h">{c.press.title}</h2>
+      <ul>{PRESS.map((p) => <li><a href={p.href} rel="noopener" target="_blank">{p.name}</a></li>)}</ul>
+    </div>
+  </section>
+
+  <!-- WHY -->
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-head"><h2 class="h2">{c.why.h2}</h2></div>
+      <div class="grid-3">
+        {c.why.items.map((i) => <div><h3 class="h3">{i.t}</h3><p class="muted">{i.d}</p></div>)}
+      </div>
+    </div>
+  </section>
+
+  <!-- CARD TYPES -->
+  <section class="sec sec-stone">
+    <div class="wrap">
+      <div class="sec-head"><h2 class="h2">{c.types.h2}</h2><p class="lead">{c.types.intro}</p></div>
+      <div class="grid-4 types">
+        {c.types.items.map((it, i) => (
+          <article class="type">
+            <div class="mini" style={`--bg:${passColors[i]}`}><span>{it.name}</span><b dir="ltr">{it.sample}</b></div>
+            <h3 class="h3">{it.name}</h3>
+            <p class="muted">{it.d}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW -->
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-head"><h2 class="h2">{c.how.h2}</h2><p class="lead">{c.how.intro}</p></div>
+      <ol class="steps">
+        {c.how.steps.map((s, i) => <li><span class="n" dir="ltr">{i + 1}</span><h3 class="h3">{s.t}</h3><p class="muted">{s.d}</p></li>)}
+      </ol>
+    </div>
+  </section>
+
+  <!-- PUSH -->
+  <section class="sec sec-ink">
+    <div class="wrap grid-2 push">
+      <div class="sec-head"><h2 class="h2">{c.push.h2}</h2><p class="lead">{c.push.sub}</p>
+        <a class="btn btn-yellow" href={demoHref}>{t.cta.demo}</a>
+      </div>
+      <ul class="lock">
+        {c.push.items.map((i) => <li><i aria-hidden="true">TRYB</i><div><b>{i.t}</b><span>{i.d}</span></div></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <!-- SCANNER + AUTOMATE -->
+  <section class="sec">
+    <div class="wrap grid-2">
+      <div class="block">
+        <h2 class="h2">{c.scanner.h2}</h2>
+        <p class="lead">{c.scanner.sub}</p>
+        <p class="muted">{c.scanner.d}</p>
+        <a class="link" href={CONTACT.scanner} rel="noopener" target="_blank">{c.scanner.cta}</a>
+      </div>
+      <div class="block">
+        <h2 class="h2">{c.automate.h2}</h2>
+        <p class="lead"><strong>{c.automate.h2b}</strong></p>
+        <p class="muted">{c.automate.d}</p>
+        <ul class="chips" dir="ltr"><li>Zapier</li><li>API REST</li><li>Webhooks</li><li>Google Sheets</li><li>HubSpot</li><li>Shopify</li><li>WooCommerce</li><li>Make</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS (placeholders until the client supplies them) -->
+  <section class="sec sec-stone">
+    <div class="wrap">
+      <div class="sec-head"><h2 class="h2">{c.testimonials.h2}</h2><p class="lead">{c.testimonials.sub}</p></div>
+      <div class="logos placeholder" data-placeholder={t.placeholder.logos}>
+        {Array.from({ length: 6 }, () => <span class="logo-slot" aria-hidden="true"></span>)}
+      </div>
+      <div class="grid-3 quotes placeholder" data-placeholder={t.placeholder.testimonials}>
+        {Array.from({ length: 3 }, () => (
+          <figure><blockquote>« … »</blockquote><figcaption class="muted">Nom, commerce, ville</figcaption></figure>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-head"><h2 class="h2">{c.pricing.h2}</h2><p class="lead">{c.pricing.sub}</p></div>
+      <Pricing block={pr.block} locale={locale} ctaHref={demoHref} />
+      <p class="more"><a class="link" href={path('pricing', locale)}>{pr.compareTitle}</a></p>
+    </div>
+  </section>
+
+  <!-- MANAGED SERVICE -->
+  <section class="sec sec-yellow">
+    <div class="wrap grid-2 managed">
+      <h2 class="display h2-xl">{c.managed.h2}</h2>
+      <div class="block"><p class="lead"><strong>{c.managed.q}</strong></p><p>{c.managed.d}</p>
+        <a class="btn btn-ink" href={`https://wa.me/${CONTACT.whatsapp}`} rel="noopener" target="_blank">{t.cta.whatsapp}</a></div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="sec">
+    <div class="wrap grid-2">
+      <div class="sec-head"><h2 class="h2">{c.faq.h2}</h2><p class="muted">{c.faq.intro}</p></div>
+      <div class="faq">
+        {c.faq.items.map((f, i) => <details open={i === 0}><summary>{f.q}</summary><p>{f.a}</p></details>)}
+      </div>
+    </div>
+  </section>
+
+  <!-- BLOG -->
+  <section class="sec sec-stone">
+    <div class="wrap">
+      <div class="sec-head row"><h2 class="h2">{c.blog.h2}</h2><a class="link" href="/news">{t.cta.allPosts}</a></div>
+      <div class="grid-3 posts">
+        {latest.map((p) => (
+          <article lang="fr" dir="ltr">
+            {p.cover && <img src={p.cover} alt={p.coverAlt || ''} loading="lazy" decoding="async" width="640" height="360" />}
+            <p class="tagline">{p.tag}</p>
+            <h3 class="h3"><a href={p.path}>{p.h1}</a></h3>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA + FORM -->
+  <section class="sec sec-yellow" id="demo-section">
+    <div class="wrap grid-2 final">
+      <div class="block">
+        <h2 class="display h2-xl">{c.final.h2}</h2>
+        <p class="lead">{c.final.sub}</p>
+        <ul class="contact-lines">
+          {CONTACT.phones.map((p, i) => <li><a href={`tel:${CONTACT.phonesTel[i]}`} dir="ltr">{p}</a></li>)}
+          <li><a href={`https://wa.me/${CONTACT.whatsapp}`} rel="noopener" target="_blank">{t.cta.whatsapp}</a></li>
+        </ul>
+      </div>
+      <DemoForm locale={locale} id="demo" source="home" />
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero { padding-block: clamp(36px, 6vw, 72px) clamp(48px, 7vw, 88px); }
+  .hero-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, .65fr); gap: clamp(24px, 4vw, 56px); align-items: center; }
+  .h1 { font-size: clamp(2.3rem, 5.3vw, 4.6rem); }
+  .hero-copy { display: grid; gap: 24px; }
+  .ctas { display: flex; flex-wrap: wrap; gap: 12px; }
+  .proof { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px 24px; font-weight: 600; font-size: var(--t-sm); }
+  .stars { letter-spacing: 2px; }
+  .press { border-bottom: var(--rule); background: var(--paper); }
+  .press-row { display: flex; align-items: center; gap: 12px 32px; flex-wrap: wrap; padding-block: 18px; }
+  .press-h { font-size: var(--t-sm); font-weight: 700; flex: none; }
+  .press ul { list-style: none; display: flex; flex-wrap: wrap; gap: 8px 28px; margin: 0; padding: 0; }
+  .press a { text-decoration: none; font-weight: 800; font-stretch: 112%; font-size: 1.05rem; color: var(--grey); }
+  .press a:hover { color: var(--ink); }
+  .types .type { background: var(--paper); border: var(--rule); padding: 16px; display: grid; gap: 10px; align-content: start; }
+  .mini { background: var(--bg); color: #fff; border-radius: 12px; padding: 14px; aspect-ratio: 1.6; display: flex; flex-direction: column; justify-content: space-between; font-family: var(--f-sans); }
+  .mini span { font-weight: 700; font-size: var(--t-sm); }
+  .mini b { font-weight: 900; font-stretch: 120%; font-size: 1.6rem; color: var(--yellow); }
+  .steps { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-top: var(--rule); }
+  .steps li { padding: 20px 18px 8px 0; display: grid; gap: 10px; align-content: start; }
+  .steps li + li { border-inline-start: var(--rule); padding-inline-start: 18px; }
+  .n { font-weight: 900; font-stretch: 125%; font-size: 3rem; line-height: 1; }
+  .push { align-items: start; }
+  .push .sec-head { position: sticky; top: 110px; }
+  .lock { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+  .lock li { background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.14); border-radius: 18px; padding: 14px 16px; display: grid; grid-template-columns: 38px 1fr; gap: 14px; align-items: start; }
+  .lock i { width: 38px; height: 38px; border-radius: 10px; background: var(--yellow); color: var(--ink); display: grid; place-items: center; font-style: normal; font-weight: 900; font-size: 10px; }
+  .lock b { display: block; color: var(--yellow); margin-bottom: 2px; }
+  .lock span { color: #d9d9d2; font-size: var(--t-sm); }
+  .block { display: grid; gap: 16px; align-content: start; }
+  .chips { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .chips li { border: 2px solid var(--ink); padding: 6px 12px; font-weight: 600; font-size: var(--t-sm); }
+  .logos { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; margin-bottom: 40px; }
+  .logo-slot { height: 64px; background: repeating-linear-gradient(45deg, #e6e6dc 0 8px, #efefe6 8px 16px); }
+  .quotes blockquote { margin: 0 0 10px; font-size: 1.4rem; font-weight: 700; }
+  .quotes figure { margin: 0; }
+  .more { margin-top: 20px; }
+  .h2-xl { font-size: clamp(2.4rem, 5.6vw, 4.8rem); }
+  .managed, .final { align-items: center; }
+  .faq details { border-top: var(--rule); padding: 16px 0; }
+  .faq details:last-child { border-bottom: var(--rule); }
+  .faq summary { cursor: pointer; font-weight: 700; font-size: var(--t-lg); list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+  .faq summary::after { content: '+'; font-weight: 900; font-size: 1.5rem; line-height: 1; }
+  .faq details[open] summary::after { content: '–'; }
+  .faq p { margin-top: 10px; color: var(--grey); }
+  .row { display: flex; justify-content: space-between; align-items: end; gap: 16px; max-width: none; }
+  .posts img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border: var(--rule); background: var(--paper); }
+  .posts .tagline { font-size: var(--t-xs); font-weight: 700; margin-top: 12px; color: var(--grey); }
+  .posts h3 a { text-decoration: none; }
+  .posts h3 a:hover { text-decoration: underline; }
+  .contact-lines { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; font-weight: 700; font-size: var(--t-lg); }
+  .contact-lines a { text-decoration: none; }
+  #demo-section { scroll-margin-top: 80px; }
+  @media (max-width: 900px) {
+    .hero-grid { grid-template-columns: 1fr; }
+    .steps { grid-template-columns: 1fr; }
+    .steps li + li { border-inline-start: 0; padding-inline-start: 0; border-top: var(--rule); }
+    .push .sec-head { position: static; }
+    .logos { grid-template-columns: repeat(3, 1fr); }
+  }
+</style>

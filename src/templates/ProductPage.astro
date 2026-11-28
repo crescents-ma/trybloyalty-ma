@@ -1,0 +1,90 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import PhoneDemo from '../components/PhoneDemo.astro';
+import DemoForm from '../components/DemoForm.astro';
+import { copy } from '../i18n/pages';
+import { ui } from '../i18n/ui';
+import { path, CONTACT, type Locale } from '../i18n/config';
+import { productRating, breadcrumb } from '../lib/schema';
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const c = copy(locale).product;
+const t = ui(locale);
+const p = path('product', locale);
+const jsonld = [productRating, breadcrumb([{ name: t.breadcrumbHome, path: path('home', locale) }, { name: t.nav.product, path: p }])];
+const sections = [c.issuing, c.data];
+---
+<Base locale={locale} title={c.meta.title} description={c.meta.description} canonical={p} pageKey="product" jsonld={jsonld}>
+  <PageHero locale={locale} h1={c.h1} intro={c.intro} crumb={t.nav.product}>
+    <div><a class="btn btn-ink" href={`${path('home', locale)}#demo`}>{t.cta.demo}</a></div>
+  </PageHero>
+
+  {sections.map((s, i) => (
+    <section class={`sec${i % 2 ? ' sec-stone' : ''}`}>
+      <div class="wrap">
+        <div class="sec-head"><h2 class="h2">{s.h2}</h2></div>
+        <div class="grid-3">{s.items.map((it) => <div><h3 class="h3">{it.t}</h3><p class="muted">{it.d}</p></div>)}</div>
+      </div>
+    </section>
+  ))}
+
+  <section class="sec">
+    <div class="wrap grid-2 split">
+      <div>
+        <div class="sec-head"><h2 class="h2">{c.custom.h2}</h2><p class="lead">{c.custom.sub}</p></div>
+        <dl class="list">{c.custom.items.map((it) => <div><dt class="h3">{it.t}</dt><dd class="muted">{it.d}</dd></div>)}</dl>
+      </div>
+      <PhoneDemo locale={locale} start={4} />
+    </div>
+  </section>
+
+  <section class="sec sec-ink">
+    <div class="wrap">
+      <div class="sec-head"><h2 class="h2">{c.push.h2}</h2><p class="lead">{c.push.sub}</p></div>
+      <div class="grid-3 dark">{c.push.items.map((it) => <div><h3 class="h3">{it.t}</h3><p>{it.d}</p></div>)}</div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-head"><h2 class="h2">{c.interactive.h2}</h2><p class="lead">{c.interactive.sub}</p></div>
+      <div class="grid-3">{c.interactive.items.map((it) => <div><h3 class="h3">{it.t}</h3><p class="muted">{it.d}</p></div>)}</div>
+    </div>
+  </section>
+
+  <section class="sec sec-stone">
+    <div class="wrap">
+      <div class="sec-head"><h2 class="h2">{c.distribution.h2}</h2></div>
+      <h3 class="h3 sub">{c.distribution.online}</h3>
+      <div class="grid-3">{c.distribution.items.map((it) => <div><h4 class="h3">{it.t}</h4><p class="muted">{it.d}</p></div>)}</div>
+      <h3 class="h3 sub">{c.distribution.offline}</h3>
+      <div class="offline"><h4 class="h3">{c.distribution.offlineItem.t}</h4><p class="muted">{c.distribution.offlineItem.d}</p></div>
+    </div>
+  </section>
+
+  <section class="sec sec-yellow">
+    <div class="wrap grid-2 split">
+      <div class="block">
+        <h2 class="h2">{c.scanner.h2}</h2>
+        <p class="lead"><strong>{c.scanner.sub}</strong></p>
+        <p>{c.scanner.d}</p>
+        <a class="link" href={CONTACT.scanner} rel="noopener" target="_blank">Scanner PWA</a>
+      </div>
+      <DemoForm locale={locale} id="demo-product" source="product" />
+    </div>
+  </section>
+</Base>
+<style>
+  .split { align-items: center; }
+  .list { margin: 0; display: grid; gap: 0; border-top: var(--rule); }
+  .list > div { padding: 16px 0; border-bottom: var(--rule); display: grid; gap: 6px; }
+  .list dd { margin: 0; }
+  .dark { border-color: var(--yellow); }
+  .dark > * { border-color: var(--yellow) !important; }
+  .dark h3 { color: var(--yellow); }
+  .dark p { color: #d9d9d2; }
+  .sub { margin: 28px 0 14px; }
+  .offline { border: var(--rule); background: var(--paper); padding: 20px; max-width: 520px; display: grid; gap: 6px; }
+  .block { display: grid; gap: 16px; align-content: start; }
+</style>

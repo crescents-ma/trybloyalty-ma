@@ -1,0 +1,73 @@
+---
+// Blog articles migrated from Tilda at their exact previous URLs, with title, description, H1 and body unchanged.
+import Base from '../../../layouts/Base.astro';
+import DemoForm from '../../../components/DemoForm.astro';
+import { productRating, breadcrumb, article } from '../../../lib/schema';
+import posts from '../../../data/posts.json';
+
+export function getStaticPaths() {
+  return posts.map((p) => ({ params: { slug: p.path.replace('/news/tpost/', '') }, props: { post: p } }));
+}
+const { post } = Astro.props;
+const idx = posts.findIndex((p) => p.path === post.path);
+const related = posts.filter((p, i) => i !== idx && !p.tag?.startsWith('Actus')).slice(0, 3);
+// Posts that already carry their own Article/FAQ graph (e.g. the 2026 guide) keep it as-is.
+const own = post.jsonld && post.jsonld.length ? post.jsonld : [
+  article(post),
+  breadcrumb([{ name: 'Accueil', path: '/' }, { name: 'Actualités', path: '/news' }, { name: post.h1, path: post.path }]),
+];
+const jsonld = [productRating, ...own];
+const date = post.date ? new Date(post.date.replace(' ', 'T')).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }) : '';
+---
+<Base locale="fr" title={post.title} description={post.description} canonical={post.path} robots={post.robots}
+  ogTitle={post.ogTitle} ogDescription={post.ogDescription} ogImage={post.ogImage || post.cover} ogType="article" jsonld={jsonld} headerTone="paper">
+  <article class="post">
+    <header class="ph">
+      <div class="wrap narrow">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Accueil</a> / <a href="/news">Actualités</a></nav>
+        <div class="meta">{post.tag && <span class="tag">{post.tag}</span>}<time datetime={post.date?.slice(0, 10)}>{date}</time></div>
+        <h1 class="display">{post.h1}</h1>
+      </div>
+    </header>
+    {post.cover && <div class="wrap narrow cover"><img src={post.cover} alt={post.coverAlt || post.h1} width="1200" height="675" decoding="async" fetchpriority="high" /></div>}
+    <div class="wrap narrow body">
+      <div class="prose" set:html={post.html} />
+    </div>
+  </article>
+  <aside class="sec sec-yellow">
+    <div class="wrap cta-grid">
+      <div style="display:grid;gap:14px">
+        <p class="h2">Lancez votre carte de fidélité digitale cette semaine</p>
+        <p class="lead">Apple Wallet et Google Wallet, sans application. Essai gratuit de 14 jours, à partir de 390 DH par mois.</p>
+      </div>
+      <DemoForm locale="fr" id="demo-post" source="blog" />
+    </div>
+  </aside>
+  {related.length > 0 && (
+    <section class="sec">
+      <div class="wrap">
+        <p class="h2" style="margin-bottom:28px">À lire aussi</p>
+        <div class="grid-3 rel">
+          {related.map((r) => <div><p class="muted small">{r.tag}</p><h2 class="h3"><a href={r.path}>{r.h1}</a></h2></div>)}
+        </div>
+      </div>
+    </section>
+  )}
+</Base>
+<style>
+  .narrow { max-width: 860px; }
+  .ph { padding-block: clamp(32px, 5vw, 64px) 28px; }
+  .ph .wrap { display: grid; gap: 18px; }
+  .crumbs { font-size: var(--t-sm); font-weight: 600; }
+  .crumbs a { text-decoration: none; }
+  .meta { display: flex; gap: 12px; align-items: center; font-size: var(--t-sm); font-weight: 600; color: var(--grey); }
+  .tag { background: var(--yellow); color: var(--ink); padding: 3px 10px; border: 2px solid var(--ink); }
+  h1 { font-size: clamp(2rem, 4.8vw, 3.6rem); line-height: .98; }
+  .cover img { width: 100%; height: auto; border: var(--rule); display: block; background: var(--stone); }
+  .body { padding-block: 40px 72px; }
+  .cta-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+  .small { font-size: var(--t-xs); font-weight: 700; }
+  .rel a { text-decoration: none; }
+  .rel a:hover { text-decoration: underline; }
+  @media (max-width: 900px) { .cta-grid { grid-template-columns: 1fr; } }
+</style>

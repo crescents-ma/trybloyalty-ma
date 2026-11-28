@@ -1,0 +1,16 @@
+---
+// Refreshed wordmark: TRYB set in Archivo Expanded Black with a zellige star as the counter-mark.
+interface Props { size?: number }
+const { size = 30 } = Astro.props;
+---
+<span class="logo" style={`--s:${size}px`} dir="ltr">
+  <span class="mark">TRYB</span>
+  <span class="star" aria-hidden="true"></span>
+  <span class="sub">Loyalty</span>
+</span>
+<style>
+  .logo { display: inline-flex; align-items: center; gap: 6px; font-family: var(--f-sans); line-height: 1; }
+  .mark { font-weight: 900; font-stretch: 125%; font-size: var(--s); letter-spacing: -0.04em; }
+  .star { width: calc(var(--s) * .52); height: calc(var(--s) * .52); background: var(--ink); display: inline-block; transform: translateY(-.3em); }
+  .sub { font-weight: 600; font-size: calc(var(--s) * .42); letter-spacing: .01em; align-self: flex-end; padding-bottom: .15em; }
+</style>

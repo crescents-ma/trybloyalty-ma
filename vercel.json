@@ -1,0 +1,227 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "astro",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/:path(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.trybloyalty.ma"
+        }
+      ],
+      "destination": "https://trybloyalty.ma/:path",
+      "permanent": true
+    },
+    {
+      "source": "/news/tpost/y0if6xebe1-quest-ce-quune-carte-de-fidlit-dfinition",
+      "destination": "/news/tpost/carte-de-fidelite",
+      "permanent": true
+    },
+    {
+      "source": "/news/tpost/hjnz64ing1-tryb-loyalty-sduit-le-public-lors-des-in",
+      "destination": "/news",
+      "permanent": true
+    },
+    {
+      "source": "/news/tpost/2uk4zytpt1-les-meilleurs-exemples-de-fidl",
+      "destination": "/news/tpost/2uk4zytpt1-les-meilleurs-exemples-de-cartes-de-fidl",
+      "permanent": true
+    },
+    {
+      "source": "/news/tpost/null",
+      "destination": "/news",
+      "permanent": true
+    },
+    {
+      "source": "/tpost/null",
+      "destination": "/news",
+      "permanent": true
+    },
+    {
+      "source": "/tpost/bvooo2ct21-terms-of-use",
+      "destination": "/tpost/ol5p0o6sp1-conditions-dutilisation",
+      "permanent": true
+    },
+    {
+      "source": "/page118992196.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/page66491125.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/page66491659.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/header",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/footer",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/rgpd",
+      "destination": "/cndp",
+      "permanent": true
+    },
+    {
+      "source": "/gdpr",
+      "destination": "/cndp",
+      "permanent": true
+    },
+    {
+      "source": "/tpost/carte-de-fidelite",
+      "destination": "/news/tpost/carte-de-fidelite",
+      "permanent": true
+    },
+    {
+      "source": "/tpost/3s6zmk2tj1-comment-crer-une-carte-de-fidlit-pour-so",
+      "destination": "/news/tpost/3s6zmk2tj1-comment-crer-une-carte-de-fidlit-pour-so",
+      "permanent": true
+    },
+    {
+      "source": "/tpost/4t74jdj1m1-les-technologies-derrire-les-cartes-de-f",
+      "destination": "/news/tpost/4t74jdj1m1-les-technologies-derrire-les-cartes-de-f",
+      "permanent": true
+    },
+    {
+      "source": "/tpost/4l9oyf9zd1-les-erreurs-viter-lors-de-la-transition",
+      "destination": "/news/tpost/4l9oyf9zd1-les-erreurs-viter-lors-de-la-transition",
+      "permanent": true
+    },
+    {
+      "source": "/tpost/g2z02kask1-carte-de-fidlit-numrique-et-cndp-amp-rgp",
+      "destination": "/news/tpost/g2z02kask1-carte-de-fidlit-numrique-et-cndp-amp-rgp",
+      "permanent": true
+    },
+    {
+      "source": "/tpost/j238kbu751-faut-il-proposer-une-carte-de-fidlit-dig",
+      "destination": "/news/tpost/j238kbu751-faut-il-proposer-une-carte-de-fidlit-dig",
+      "permanent": true
+    },
+    {
+      "source": "/tpost/tuc2puj1e1-quels-avantages-pour-les-clients-avec-un",
+      "destination": "/news/tpost/tuc2puj1e1-quels-avantages-pour-les-clients-avec-un",
+      "permanent": true
+    },
+    {
+      "source": "/tpost/2uk4zytpt1-les-meilleurs-exemples-de-cartes-de-fidl",
+      "destination": "/news/tpost/2uk4zytpt1-les-meilleurs-exemples-de-cartes-de-fidl",
+      "permanent": true
+    },
+    {
+      "source": "/tpost/lu9zprzmo1-comment-une-carte-de-fidlit-influence-le",
+      "destination": "/news/tpost/lu9zprzmo1-comment-une-carte-de-fidlit-influence-le",
+      "permanent": true
+    },
+    {
+      "source": "/tpost/cfbuf3ctb1-les-fonctionnalits-intgrer-dans-votre-ca",
+      "destination": "/news/tpost/cfbuf3ctb1-les-fonctionnalits-intgrer-dans-votre-ca",
+      "permanent": true
+    },
+    {
+      "source": "/tpost/fh96uvh3v1-crer-une-carte-de-fidlit-efficace-les-lm",
+      "destination": "/news/tpost/fh96uvh3v1-crer-une-carte-de-fidlit-efficace-les-lm",
+      "permanent": true
+    },
+    {
+      "source": "/tpost/2mfre2m2v1-lvolution-de-la-fidlit-client-au-maroc-d",
+      "destination": "/news/tpost/2mfre2m2v1-lvolution-de-la-fidlit-client-au-maroc-d",
+      "permanent": true
+    },
+    {
+      "source": "/tpost/yxfc0joz51-comment-mesurer-le-succs-de-votre-carte",
+      "destination": "/news/tpost/yxfc0joz51-comment-mesurer-le-succs-de-votre-carte",
+      "permanent": true
+    },
+    {
+      "source": "/tpost/9ipm7mo051-carte-de-fidlit-numrique-vs-carte-physiq",
+      "destination": "/news/tpost/9ipm7mo051-carte-de-fidlit-numrique-vs-carte-physiq",
+      "permanent": true
+    },
+    {
+      "source": "/tpost/tmmk1vkvp1-carte-de-fidlit-quelle-stratgie-adopter",
+      "destination": "/news/tpost/tmmk1vkvp1-carte-de-fidlit-quelle-stratgie-adopter",
+      "permanent": true
+    },
+    {
+      "source": "/tpost/mnzsou0tp1-fidliser-sans-carte-physique-les-atouts",
+      "destination": "/news/tpost/mnzsou0tp1-fidliser-sans-carte-physique-les-atouts",
+      "permanent": true
+    },
+    {
+      "source": "/tpost/ic0sx82ok1-carte-de-fidlit-digitale-5-erreurs-viter",
+      "destination": "/news/tpost/ic0sx82ok1-carte-de-fidlit-digitale-5-erreurs-viter",
+      "permanent": true
+    },
+    {
+      "source": "/tpost/gvamm1j3b1-pourquoi-votre-commerce-a-besoin-dune-ca",
+      "destination": "/news/tpost/gvamm1j3b1-pourquoi-votre-commerce-a-besoin-dune-ca",
+      "permanent": true
+    },
+    {
+      "source": "/tpost/h1omf0oa81-tryb-loyalty-parmi-les-20-finalistes-du",
+      "destination": "/news/tpost/h1omf0oa81-tryb-loyalty-parmi-les-20-finalistes-du",
+      "permanent": true
+    },
+    {
+      "source": "/tpost/1gt4s1u221-tryb-loyalty-remporte-le-prix-du-jury-au",
+      "destination": "/news/tpost/1gt4s1u221-tryb-loyalty-remporte-le-prix-du-jury-au",
+      "permanent": true
+    }
+  ],
+  "headers": [
+    {
+      "source": "/fonts/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/images/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=2592000, stale-while-revalidate=86400"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=()"
+        }
+      ]
+    }
+  ]
+}

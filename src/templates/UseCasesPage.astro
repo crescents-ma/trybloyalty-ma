@@ -1,0 +1,63 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import DemoForm from '../components/DemoForm.astro';
+import { copy } from '../i18n/pages';
+import { ui } from '../i18n/ui';
+import { path, type Locale } from '../i18n/config';
+import { productRating, breadcrumb } from '../lib/schema';
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const c = copy(locale).useCases;
+const t = ui(locale);
+const p = path('useCases', locale);
+const jsonld = [productRating, breadcrumb([{ name: t.breadcrumbHome, path: path('home', locale) }, { name: t.nav.useCases, path: p }])];
+---
+<Base locale={locale} title={c.meta.title} description={c.meta.description} canonical={p} pageKey="useCases" jsonld={jsonld}>
+  <PageHero locale={locale} h1={c.h1} intro={c.intro} crumb={t.nav.useCases}>
+    <nav class="jump">{c.groups.map((g, i) => <a href={`#g${i}`}>{g.h2}</a>)}</nav>
+  </PageHero>
+  {c.groups.map((g, i) => (
+    <section class={`sec${i % 2 ? ' sec-stone' : ''}`} id={`g${i}`}>
+      <div class="wrap">
+        <div class="sec-head"><h2 class="h2">{g.h2}</h2></div>
+        <div class="cases">
+          {g.cases.map((cs) => (
+            <article class="case">
+              <dl class="facts">
+                <div><dt>{c.labels.activity}</dt><dd>{cs.activity}</dd></div>
+                <div><dt>{c.labels.growth}</dt><dd class="big" dir="ltr">+{cs.growth}</dd></div>
+                <div><dt>{c.labels.duration}</dt><dd>{cs.duration}</dd></div>
+              </dl>
+              <div class="story">
+                <h3 class="h3">{cs.quote}</h3>
+                <p class="muted">{cs.text}</p>
+                <p class="author" dir="ltr">{cs.author}</p>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  ))}
+  <section class="sec sec-yellow">
+    <div class="wrap grid-2" style="align-items:center">
+      <h2 class="display" style="font-size:clamp(2.2rem,5vw,4.2rem)">{copy(locale).home.final.h2}</h2>
+      <DemoForm locale={locale} id="demo-cases" source="use-cases" />
+    </div>
+  </section>
+</Base>
+<style>
+  .jump { display: flex; flex-wrap: wrap; gap: 8px; }
+  .jump a { border: 2px solid var(--ink); padding: 6px 14px; font-weight: 700; text-decoration: none; background: var(--paper); }
+  .jump a:hover { background: var(--ink); color: var(--yellow); }
+  .cases { display: grid; gap: 16px; }
+  .case { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 2fr); border: var(--rule); background: var(--paper); }
+  .facts { margin: 0; padding: 20px; display: grid; gap: 14px; background: var(--ink); color: var(--paper); align-content: start; }
+  .facts dt { font-size: var(--t-xs); color: #b9b9b0; font-weight: 600; }
+  .facts dd { margin: 0; font-weight: 700; }
+  .facts .big { color: var(--yellow); font-weight: 900; font-stretch: 120%; font-size: 1.9rem; line-height: 1.05; }
+  .story { padding: 22px; display: grid; gap: 10px; align-content: start; }
+  .author { font-weight: 700; font-size: var(--t-sm); }
+  @media (max-width: 760px) { .case { grid-template-columns: 1fr; } }
+</style>

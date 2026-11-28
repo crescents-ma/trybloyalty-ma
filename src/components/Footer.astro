@@ -1,0 +1,88 @@
+---
+import { path, CONTACT, LEGAL, type Locale } from '../i18n/config';
+import { ui } from '../i18n/ui';
+import Logo from './Logo.astro';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const t = ui(locale);
+const year = new Date().getFullYear();
+const countries = [
+  { label: 'Maroc', href: 'https://trybloyalty.ma/' },
+  { label: 'International', href: 'https://trybloyalty.com/' },
+  { label: 'France', href: 'https://trybloyalty.fr/' },
+  { label: 'España', href: 'https://trybloyalty.es/' },
+];
+---
+<footer class="site-footer">
+  <div class="wrap top">
+    <div class="about">
+      <Logo size={34} />
+      <p>{t.footer.tagline}</p>
+      <ul class="contact">
+        {CONTACT.phones.map((p, i) => <li><a href={`tel:${CONTACT.phonesTel[i]}`} dir="ltr">{p}</a></li>)}
+        <li><a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></li>
+        <li><a href={`https://wa.me/${CONTACT.whatsapp}`} rel="noopener" target="_blank">{t.cta.whatsapp}</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="fh">{t.footer.product}</h2>
+      <ul>
+        <li><a href={path('product', locale)}>{t.nav.product}</a></li>
+        <li><a href={path('useCases', locale)}>{t.nav.useCases}</a></li>
+        <li><a href={path('pricing', locale)}>{t.nav.pricing}</a></li>
+        <li><a href={CONTACT.scanner} rel="noopener" target="_blank">Scanner PWA</a></li>
+        <li><a href={CONTACT.api} rel="noopener" target="_blank">{t.footer.api}</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="fh">{t.footer.company}</h2>
+      <ul>
+        <li><a href="/news">{t.nav.news}</a></li>
+        <li><a href={path('contact', locale)}>{t.nav.contact}</a></li>
+        <li><a href={CONTACT.reseller} rel="noopener" target="_blank">{t.footer.reseller}</a></li>
+        <li><a href={`${CONTACT.app}?lang=fr`} rel="nofollow">{t.nav.login}</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="fh">{t.footer.legal}</h2>
+      <ul>
+        <li><a href={path('cndp', locale)}>{t.footer.cndp}</a></li>
+        <li><a href={LEGAL.privacy}>{t.footer.privacy}</a></li>
+        <li><a href={LEGAL.terms}>{t.footer.terms}</a></li>
+        <li><a href={LEGAL.acceptable}>{t.footer.security}</a></li>
+        <li><a href={LEGAL.cookies}>{t.footer.cookies}</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="fh">{t.footer.countries}</h2>
+      <ul>{countries.map((c) => <li><a href={c.href}>{c.label}</a></li>)}</ul>
+      <h2 class="fh follow">{t.footer.follow}</h2>
+      <ul class="social">
+        <li><a href={CONTACT.social.facebook} rel="noopener" target="_blank">Facebook</a></li>
+        <li><a href={CONTACT.social.instagram} rel="noopener" target="_blank">Instagram</a></li>
+        <li><a href={CONTACT.social.linkedin} rel="noopener" target="_blank">LinkedIn</a></li>
+        <li><a href={CONTACT.social.youtube} rel="noopener" target="_blank">YouTube</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap bottom">
+    <span>© 2022–{year} TRYB® · {t.footer.rights}</span>
+    <span>{t.footer.madeIn} · CNDP Nº D-GC-400/2023</span>
+  </div>
+</footer>
+<style>
+  .site-footer { background: var(--ink); color: var(--paper); padding-block: 64px 28px; }
+  .top { display: grid; grid-template-columns: 1.6fr repeat(4, 1fr); gap: 32px; }
+  .about { display: grid; gap: 16px; align-content: start; color: var(--yellow); }
+  .about p { color: #d6d6cf; max-width: 34ch; }
+  .about :global(.star) { background: var(--yellow); }
+  .fh { font-size: var(--t-xs); font-weight: 700; color: var(--yellow); margin-bottom: 12px; letter-spacing: .02em; }
+  .follow { margin-top: 22px; }
+  ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  a { color: #ececE6; text-decoration: none; font-size: var(--t-sm); }
+  a:hover { color: var(--yellow); text-decoration: underline; }
+  .contact a { color: var(--paper); font-weight: 600; }
+  .bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; margin-top: 48px; padding-top: 20px; border-top: 1px solid #3a3a36; color: #a8a89f; font-size: var(--t-xs); }
+  @media (max-width: 900px) { .top { grid-template-columns: 1fr 1fr; } .about { grid-column: 1 / -1; } }
+</style>
