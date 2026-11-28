@@ -1,0 +1,15 @@
+---
+// Translated trade landing pages: /en/loyalty-program/gym, /ar/programme-fidelite/cafe-restaurant…
+import LandingPage from '../../../templates/LandingPage.astro';
+import { TRANSLATED, type Locale } from '../../../i18n/config';
+import { BY_LOCALE } from '../../../data/landing';
+export function getStaticPaths() {
+  return TRANSLATED.flatMap((l) => BY_LOCALE[l].industries.map((page) => {
+    const [, lang, group, slug] = page.slug.split('/');
+    return { params: { lang, group, slug }, props: { page } };
+  }));
+}
+const { lang } = Astro.params as { lang: Locale };
+const { page } = Astro.props;
+---
+<LandingPage page={page} locale={lang} />

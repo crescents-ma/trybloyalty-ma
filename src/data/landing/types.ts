@@ -2,6 +2,8 @@
 export interface LandingPage {
   /** URL path, e.g. "/carte-fidelite-tampons" */
   slug: string;
+  /** French URL of this page (= slug for French pages); links translations together */
+  key?: string;
   kind: 'pillar' | 'type' | 'industry';
   /** main search query the page targets */
   keyword: string;

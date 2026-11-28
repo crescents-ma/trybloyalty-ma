@@ -10,6 +10,8 @@ import { productRating, faq, service, organization, website } from '../lib/schem
 import { PRESS } from '../data/press';
 import posts from '../data/posts.json';
 import { TYPE_SLUGS, INDUSTRY_LINKS } from '../data/landing/order';
+import { landingPath } from '../data/landing/slugs';
+import { lui } from '../i18n/landing-ui';
 
 interface Props { locale: Locale }
 const { locale } = Astro.props;
@@ -75,18 +77,16 @@ const jsonld = [
         {c.types.items.map((it, i) => (
           <article class="type">
             <div class="mini" style={`--bg:${passColors[i]}`}><span>{it.name}</span><b dir="ltr">{it.sample}</b></div>
-            <h3 class="h3">{locale === 'fr' ? <a href={TYPE_SLUGS[i]}>{it.name}</a> : it.name}</h3>
+            <h3 class="h3"><a href={landingPath(TYPE_SLUGS[i], locale)}>{it.name}</a></h3>
             <p class="muted">{it.d}</p>
           </article>
         ))}
       </div>
-      {locale === 'fr' && (
-        <div class="sectors">
-          <p class="h3">Par secteur</p>
-          <ul>{INDUSTRY_LINKS.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
-          <a class="link" href="/types-de-cartes">Comparer les 8 types de cartes</a>
-        </div>
-      )}
+      <div class="sectors">
+        <p class="h3">{lui(locale).home.sectors}</p>
+        <ul>{INDUSTRY_LINKS.map((l, i) => <li><a href={landingPath(l.href, locale)}>{lui(locale).industries[i]}</a></li>)}</ul>
+        <a class="link" href={landingPath('/types-de-cartes', locale)}>{lui(locale).home.compare}</a>
+      </div>
     </div>
   </section>
 

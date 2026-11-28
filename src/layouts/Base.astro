@@ -18,13 +18,15 @@ interface Props {
   ogType?: 'website' | 'article';
   jsonld?: unknown[];
   headerTone?: 'yellow' | 'paper';
+  alts?: { hreflang: string; href: string }[]; // explicit hreflang alternates (landing pages)
+  switchLinks?: Partial<Record<Locale, string>>; // language-switcher targets when there is no pageKey
 }
 
-const { locale, title, description, canonical, pageKey, robots, ogTitle, ogDescription, ogImage, ogType = 'website', jsonld = [], headerTone = 'yellow' } = Astro.props;
+const { locale, title, description, canonical, pageKey, robots, ogTitle, ogDescription, ogImage, ogType = 'website', jsonld = [], headerTone = 'yellow', alts: altsProp, switchLinks } = Astro.props;
 const L = LOCALES[locale];
 const t = ui(locale);
 const canonicalUrl = abs(canonical);
-const alts = pageKey ? alternates(pageKey) : [];
+const alts = altsProp ?? (pageKey ? alternates(pageKey) : []);
 const image = abs(ogImage || '/images/og/home.png');
 ---
 <!doctype html>
@@ -58,7 +60,7 @@ const image = abs(ogImage || '/images/og/home.png');
 </head>
 <body>
   <a class="sr-only skip" href="#main">{t.skip}</a>
-  <Header locale={locale} pageKey={pageKey} tone={headerTone} />
+  <Header locale={locale} pageKey={pageKey} tone={headerTone} switchLinks={switchLinks} />
   <main id="main">
     <slot />
   </main>

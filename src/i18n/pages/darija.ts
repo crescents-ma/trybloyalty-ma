@@ -265,7 +265,7 @@ const darija: PageCopy = {
 
   contact: {
     meta: {
-      title: 'تواصل مع الفريق التجاري | TRYB Loyalty',
+      title: 'تواصل مع الفريق ديال المبيعات | TRYB Loyalty',
       description: 'سلّم على الفريق التجاري ديال TRYB Loyalty وسولنا على كارطة الفيدليتي الديجيتال فالمغرب. غادي نتواصلو معاك فأقرب وقت ممكن.',
     },
     h1: 'تواصل معانا',

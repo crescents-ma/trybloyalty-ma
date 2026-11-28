@@ -3,8 +3,8 @@ import { LOCALES, LOCALE_ORDER, ROUTES, path, CONTACT, type Locale, type PageKey
 import { ui } from '../i18n/ui';
 import Logo from './Logo.astro';
 
-interface Props { locale: Locale; pageKey?: PageKey; tone?: 'yellow' | 'paper' }
-const { locale, pageKey, tone = 'yellow' } = Astro.props;
+interface Props { locale: Locale; pageKey?: PageKey; tone?: 'yellow' | 'paper'; switchLinks?: Partial<Record<Locale, string>> }
+const { locale, pageKey, tone = 'yellow', switchLinks } = Astro.props;
 const t = ui(locale);
 const nav = [
   { key: 'product' as PageKey, label: t.nav.product },
@@ -16,7 +16,7 @@ const nav = [
 // language switcher keeps the visitor on the same page when a translation exists
 const langLinks = LOCALE_ORDER.map((l) => ({
   l,
-  href: (pageKey && ROUTES[pageKey].local[l]) || ROUTES.home.local[l]!,
+  href: switchLinks?.[l] || (pageKey && ROUTES[pageKey].local[l]) || ROUTES.home.local[l]!,
   info: LOCALES[l],
 }));
 const current = Astro.url.pathname.replace(/\/$/, '') || '/';

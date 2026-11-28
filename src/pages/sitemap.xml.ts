@@ -2,7 +2,8 @@
 // (The previous site's sitemap listed only 7 pages and its blog sitemap returned 404.)
 import { ROUTES, LOCALE_ORDER, alternates, abs, type PageKey } from '../i18n/config';
 import posts from '../data/posts.json';
-import { LANDING } from '../data/landing';
+import { LANDING, landingAlternates } from '../data/landing';
+import { landingPath } from '../data/landing/slugs';
 
 export function GET() {
   const now = new Date().toISOString().slice(0, 10);
@@ -16,8 +17,10 @@ export function GET() {
       urls.push(`<url><loc>${abs(p)}</loc><lastmod>${now}</lastmod>${altXml}</url>`);
     }
   }
-  for (const p of [...LANDING.map((l) => l.slug), '/types-de-cartes', '/programme-fidelite']) {
-    urls.push(`<url><loc>${abs(p)}</loc><lastmod>${now}</lastmod></url>`);
+  // landing pages and hubs in every language, each with its hreflang cluster
+  for (const key of [...LANDING.map((l) => l.key ?? l.slug), '/types-de-cartes', '/programme-fidelite']) {
+    const altXml = landingAlternates(key).map((a) => `<xhtml:link rel="alternate" hreflang="${a.hreflang}" href="${a.href}"/>`).join('');
+    for (const l of LOCALE_ORDER) urls.push(`<url><loc>${abs(landingPath(key, l))}</loc><lastmod>${now}</lastmod>${altXml}</url>`);
   }
   for (const p of posts) {
     urls.push(`<url><loc>${abs(p.path)}</loc><lastmod>${(p.date || now).slice(0, 10)}</lastmod></url>`);

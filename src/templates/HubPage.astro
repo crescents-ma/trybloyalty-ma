@@ -4,18 +4,31 @@ import PageHero from '../components/PageHero.astro';
 import Pass from '../components/Pass.astro';
 import DemoForm from '../components/DemoForm.astro';
 import { productRating, breadcrumb } from '../lib/schema';
-import type { LandingPage } from '../data/landing/types';
+import { LOCALE_ORDER, path, abs, type Locale } from '../i18n/config';
+import { ui } from '../i18n/ui';
+import { lui } from '../i18n/landing-ui';
+import { BY_LOCALE, landingAlternates, HUB_KEYS } from '../data/landing';
+import { landingPath } from '../data/landing/slugs';
 
-interface Props { path: string; title: string; description: string; h1: string; intro: string; crumb: string; pages: LandingPage[]; pillar?: LandingPage }
-const { path, title, description, h1, intro, crumb, pages, pillar } = Astro.props;
+interface Props { locale: Locale; hub: 'types' | 'industries' }
+const { locale, hub } = Astro.props;
+const t = ui(locale);
+const L = lui(locale);
+const copy = hub === 'types' ? L.typesHub : L.industriesHub;
+const key = HUB_KEYS[hub];
+const here = landingPath(key, locale);
+const all = BY_LOCALE[locale];
+const pages = hub === 'types' ? all.types.filter((p) => p.kind === 'type') : all.industries;
+const pillar = hub === 'types' ? all.types.find((p) => p.kind === 'pillar') : undefined;
+const switchLinks = Object.fromEntries(LOCALE_ORDER.map((l) => [l, landingPath(key, l)]));
 const jsonld = [
   productRating,
-  breadcrumb([{ name: 'Accueil', path: '/' }, { name: crumb, path }]),
-  { '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: pages.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.h1, url: `https://trybloyalty.ma${p.slug}` })) },
+  breadcrumb([{ name: t.breadcrumbHome, path: path('home', locale) }, { name: copy.label, path: here }]),
+  { '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: pages.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.h1, url: abs(p.slug) })) },
 ];
 ---
-<Base locale="fr" title={title} description={description} canonical={path} jsonld={jsonld}>
-  <PageHero locale="fr" h1={h1} intro={intro} crumb={crumb}>
+<Base locale={locale} title={copy.title} description={copy.description} canonical={here} jsonld={jsonld} alts={landingAlternates(key)} switchLinks={switchLinks}>
+  <PageHero locale={locale} h1={copy.h1} intro={copy.intro} crumb={copy.label}>
     {pillar && <p><a class="link" href={pillar.slug}>{pillar.h1}</a></p>}
   </PageHero>
   <section class="sec">
@@ -35,8 +48,8 @@ const jsonld = [
   </section>
   <section class="sec sec-yellow">
     <div class="wrap grid-2" style="align-items:center">
-      <p class="h2">Pas sûr de la carte qui vous convient ? On vous conseille gratuitement.</p>
-      <DemoForm locale="fr" id="demo-hub" source={`hub:${path}`} />
+      <p class="h2">{L.hubCta}</p>
+      <DemoForm locale={locale} id="demo-hub" source={`hub:${here}`} />
     </div>
   </section>
 </Base>
