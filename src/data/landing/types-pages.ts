@@ -19,7 +19,7 @@ export const typePages: LandingPage[] = [
         paragraphs: [
           "C'est la version dématérialisée de la carte que l'on tamponne au comptoir. Au lieu d'un carton glissé dans un portefeuille, le client garde un pass dans l'application Cartes (Wallet) de son iPhone ou dans Google Wallet sur Android. Ce pass affiche votre logo, vos couleurs, le solde du client (tampons, points ou montant) et un QR code que votre équipe scanne à chaque passage.",
           "On parle indifféremment de carte de fidélité digitale ou de carte de fidélité numérique : les deux expressions désignent exactement le même outil. « Digitale » est plus courant dans le vocabulaire marketing, « numérique » dans les textes officiels et la presse. Pour un commerçant de Casablanca ou de Fès, l'enjeu n'est pas le mot mais l'usage : une carte que le client a toujours sur lui, puisqu'elle vit dans son téléphone.",
-          "La différence avec une application de fidélité est importante. Une application demande au client de la chercher dans un store, de l'installer, de créer un compte et de lui laisser de la place sur son téléphone. Un pass Wallet s'ajoute en deux gestes depuis le navigateur et s'appuie sur une application déjà présente. Pour un café de quartier ou une pharmacie, c'est souvent ce qui sépare un programme que les clients rejoignent d'un programme qu'ils ignorent.",
+          "La différence avec une application de fidélité est importante. Une application demande au client de la chercher dans un store, de l'installer, de créer un compte et de lui laisser de la place sur son téléphone. Un pass Wallet s'ajoute en deux gestes depuis le navigateur et s'appuie sur une application déjà présente. Pour un café de quartier ou une parapharmacie, c'est souvent ce qui sépare un programme que les clients rejoignent d'un programme qu'ils ignorent.",
         ],
       },
       {
@@ -339,7 +339,7 @@ export const typePages: LandingPage[] = [
     },
     faq: [
       { q: "Quelle est la différence entre une carte d'abonnement et une carte de fidélité ?", a: "Une carte de fidélité récompense des achats déjà faits ; une carte d'abonnement suit des prestations déjà payées. Les deux s'installent de la même façon dans Apple Wallet ou Google Wallet et permettent d'envoyer des notifications PUSH gratuites aux porteurs." },
-      { q: 'Le paiement de la formule passe-t-il par TRYB Loyalty ?', a: "Non. Vous encaissez la formule comme d'habitude, en espèces, par carte bancaire ou par virement. La carte d'abonnement sert à suivre les séances consommées et à garder le contact avec le client." },
+      { q: 'Le paiement de la formule passe-t-il par TRYB Loyalty ?', a: "Non, TRYB Loyalty n'encaisse pas d'argent. Votre client paie la formule à votre caisse, en espèces ou par carte bancaire, ou sur votre site internet avec votre propre passerelle de paiement. La carte d'abonnement sert ensuite à suivre les séances restantes et à les afficher sur son téléphone." },
       { q: 'Peut-on proposer plusieurs formules différentes ?', a: "Oui. Chaque formule peut faire l'objet d'une promotion distincte, dans la limite de votre forfait : une avec Start, trois avec Grow, dix avec Business. Un salon peut ainsi proposer un pack coupes et un pack soins." },
       { q: 'Comment corriger une séance déduite par erreur ?', a: "La séance peut être recréditée immédiatement depuis l'application scanner. Chaque opération est associée au compte manager qui l'a faite, ce qui permet de retrouver l'origine d'une erreur." },
       { q: "La carte d'abonnement convient-elle à une salle de sport ?", a: "Oui, pour les formules à la séance ou les cartes de 10 ou 20 entrées. L'accueil scanne la carte à l'arrivée, et le rappel automatique relance les membres qui ne sont pas venus depuis 28 jours." },
@@ -397,7 +397,7 @@ export const typePages: LandingPage[] = [
       {
         h2: 'Les commerces où la carte de fidélité à points est naturelle',
         paragraphs: [
-          "Pharmacies et parapharmacies, parfumeries, épiceries fines, boutiques de cosmétiques, magasins d'électroménager ou de jouets : partout où le ticket moyen varie et où le client revient plusieurs fois par an, la carte à points trouve sa place. Elle convient aussi aux restaurants qui veulent récompenser l'addition plutôt que le nombre de visites.",
+          "Parapharmacies, parfumeries, épiceries fines, boutiques de cosmétiques, magasins d'électroménager ou de jouets : partout où le ticket moyen varie et où le client revient plusieurs fois par an, la carte à points trouve sa place. Elle convient aussi aux restaurants qui veulent récompenser l'addition plutôt que le nombre de visites.",
           "Dans une enseigne à plusieurs points de vente, chaque emplacement peut avoir sa propre notification géolocalisée à moins de 100 mètres. Le forfait Business couvre jusqu'à 10 géolocalisations et 50 comptes managers, le forfait Franchise davantage.",
         ],
       },
@@ -423,14 +423,14 @@ export const typePages: LandingPage[] = [
       { q: 'Combien de points donner par dirham dépensé ?', a: "Le plus simple est 1 point par dirham, facile à comprendre. Si vos paniers dépassent souvent 1 000 DH, 1 point pour 10 DH évite des soldes à cinq chiffres. Ce qui compte vraiment, c'est le rapport entre les points et la valeur des récompenses." },
       { q: 'Quelle différence entre carte à points et carte cashback ?', a: "Le cashback rend un montant en dirhams, à dépenser librement dans votre commerce. Les points s'échangent contre des récompenses précises que vous choisissez. Le cashback est plus simple à expliquer, les points vous laissent plus de liberté sur le coût réel des récompenses." },
       { q: 'Le client peut-il voir son solde de points à tout moment ?', a: "Oui. Le solde s'affiche sur la carte dans Apple Wallet ou Google Wallet et se met à jour après chaque opération. Le client reçoit aussi une notification à chaque crédit ou échange." },
-      { q: 'Une carte à points convient-elle à une pharmacie ?', a: "Oui, pour la parapharmacie et les produits de soin. Pour les médicaments, renseignez-vous sur les règles propres à votre profession avant de les inclure dans un programme de fidélité, et précisez dans les conditions de la carte les produits concernés." },
+      { q: 'Une carte à points convient-elle à une parapharmacie ?', a: "Oui. Les paniers d'une parapharmacie varient beaucoup, d'un gel lavant à une routine de soin complète. Les points récompensent chaque dirham dépensé et donnent une raison de revenir pour atteindre la récompense suivante, comme un échantillon ou un coffret." },
       { q: 'Peut-on relier la carte à points à la caisse ?', a: "Oui, via l'API (forfaits Business et Franchise), les webhooks ou Zapier, qui ouvre la connexion à plus de 5 000 applications. Les points s'ajoutent alors automatiquement à chaque vente enregistrée." },
     ],
     related: [
       '/carte-de-fidelite-digitale',
       '/carte-fidelite-cashback',
       '/carte-remise-fidelite',
-      '/programme-fidelite/pharmacie-parapharmacie',
+      '/programme-fidelite/parapharmacie',
       '/programme-fidelite/boutique-commerce',
     ],
   },
@@ -583,7 +583,7 @@ export const typePages: LandingPage[] = [
     },
     faq: [
       { q: "Qu'est-ce qu'une carte multipass ?", a: "C'est une carte prépayée qui contient un nombre de tampons correspondant à un pack acheté, par exemple 10 cafés. Un tampon est retiré à chaque consommation, jusqu'à ce que la carte soit vide." },
-      { q: 'Le client paie-t-il le pack via la carte ?', a: "Non. Le paiement se fait à votre caisse, en espèces ou par carte bancaire. La carte multipass sert ensuite à décompter les consommations et à afficher le solde au client." },
+      { q: 'Le client paie-t-il le pack via la carte ?', a: "Non. Le client paie le pack à votre caisse, en espèces ou par carte bancaire, ou sur votre site internet avec votre propre passerelle de paiement. La carte multipass sert ensuite à décompter les consommations et à afficher le solde restant." },
       { q: 'Peut-on recharger un multipass ?', a: "Oui. Quand le client rachète un pack, le caissier ajoute de nouveaux tampons sur la même carte depuis l'application scanner. Le client n'a rien à réinstaller." },
       { q: 'Que faire si un tampon est retiré par erreur ?', a: "Le tampon peut être recrédité immédiatement depuis le scanner. Chaque opération étant associée à un compte manager, vous retrouvez facilement l'origine d'une erreur." },
     ],
@@ -689,7 +689,7 @@ export const typePages: LandingPage[] = [
       {
         h2: 'Comment fonctionne la carte cadeau numérique',
         paragraphs: [
-          "Le client choisit un montant, par exemple 300, 500 ou 1 000 DH, et le paie à votre caisse. La carte cadeau est installée sur le téléphone de la personne qui va l'utiliser, à partir du QR code ou du lien d'installation, et le montant est chargé sur la carte. Elle s'affiche dans Apple Wallet ou Google Wallet avec le solde disponible.",
+          "Le client choisit un montant, par exemple 300, 500 ou 1 000 DH, et le paie à votre caisse ou sur votre site internet. Le bénéficiaire reçoit la carte cadeau par e-mail, avec un lien pour l'installer sur son téléphone. Le montant est chargé manuellement en caisse depuis l'application scanner, ou automatiquement après un paiement en ligne si votre passerelle de paiement est reliée à TRYB Loyalty par l'API (forfait Business). La carte s'affiche ensuite dans Apple Wallet ou Google Wallet avec le solde disponible.",
           "À chaque achat, le caissier scanne la carte avec l'application scanner et déduit la somme dépensée. Le solde restant s'affiche aussitôt sur le téléphone du bénéficiaire, qui peut utiliser son cadeau en plusieurs fois.",
           "La carte porte votre logo, vos couleurs, un texte de votre choix, vos coordonnées, votre adresse avec un lien d'itinéraire et vos réseaux sociaux. Pour un bénéficiaire qui ne vous connaît pas encore, c'est une première présentation de votre commerce.",
         ],
@@ -734,17 +734,17 @@ export const typePages: LandingPage[] = [
     steps: [
       { t: 'Créez une promotion Chèque-cadeau', d: "Choisissez ce type de carte, définissez les montants proposés et rédigez les conditions d'utilisation." },
       { t: 'Habillez la carte pour offrir', d: "Partez d'un modèle, ajoutez votre logo, vos couleurs et un texte d'accompagnement. Vérifiez le rendu en mode Sandbox avant de vendre la première carte." },
-      { t: 'Vendez et chargez le montant', d: "Encaissez le montant, faites installer la carte via le QR code ou le lien, puis chargez le solde depuis l'application scanner." },
+      { t: 'Vendez et chargez le montant', d: "Encaissez en caisse ou sur votre site. Le bénéficiaire reçoit la carte par e-mail avec un lien d'installation ; chargez le solde depuis l'application scanner, ou automatiquement via l'API avec votre passerelle de paiement (forfait Business)." },
       { t: 'Déduisez à chaque achat', d: "Au passage du bénéficiaire, scannez la carte et déduisez la somme dépensée. Le solde restant se met à jour sur son téléphone." },
     ],
     example: {
       title: "Exemple : un spa à Marrakech avant l'Aïd",
-      text: "Un spa de quartier propose des cartes cadeaux numériques de 400 et 800 DH pour la période de l'Aïd. Trois semaines avant la fête, la gérante envoie une notification aux porteurs de sa carte de fidélité et publie l'offre sur Instagram. Les acheteurs paient à l'accueil ; la bénéficiaire installe la carte grâce au lien transmis par l'acheteur, et le montant y est chargé. Lors du soin, l'hôtesse déduit le prix de la prestation et le reste du solde s'affiche sur le téléphone de la bénéficiaire, qui l'utilisera lors d'une prochaine visite.",
+      text: "Un spa de quartier propose des cartes cadeaux numériques de 400 et 800 DH pour la période de l'Aïd. Trois semaines avant la fête, la gérante envoie une notification aux porteurs de sa carte de fidélité et publie l'offre sur Instagram. Les acheteurs paient à l'accueil ; la bénéficiaire reçoit la carte par e-mail et l'installe grâce au lien, et le montant y est chargé. Lors du soin, l'hôtesse déduit le prix de la prestation et le reste du solde s'affiche sur le téléphone de la bénéficiaire, qui l'utilisera lors d'une prochaine visite.",
     },
     faq: [
       { q: "Qu'est-ce qu'une carte cadeau numérique ?", a: "C'est un chèque-cadeau dématérialisé : un montant en dirhams enregistré sur une carte dans Apple Wallet ou Google Wallet, que le bénéficiaire dépense dans votre commerce. Le solde est déduit à chaque achat et reste visible sur son téléphone." },
       { q: 'Le bénéficiaire peut-il utiliser sa carte cadeau en plusieurs fois ?', a: "Oui. Le caissier déduit uniquement la somme dépensée, et le solde restant reste disponible pour une prochaine visite, dans la limite de la durée de validité que vous avez fixée." },
-      { q: 'Le paiement de la carte cadeau se fait-il en ligne ?', a: "Le montant se paie à votre caisse, avec les moyens de paiement habituels de votre commerce. TRYB Loyalty sert à émettre la carte, à afficher le solde et à le déduire à chaque achat." },
+      { q: 'Le paiement de la carte cadeau se fait-il en ligne ?', a: "C'est possible. Le client paie à votre caisse, avec vos moyens de paiement habituels, ou sur votre site internet avec votre propre passerelle de paiement. Pour que le montant soit chargé automatiquement après un paiement en ligne, la passerelle se connecte à TRYB Loyalty via l'API, disponible avec le forfait Business. TRYB Loyalty envoie la carte par e-mail au bénéficiaire, affiche le solde et le déduit à chaque achat." },
       { q: 'Quelle différence entre carte cadeau et carte cashback ?', a: "La carte cadeau est achetée par un client, souvent pour quelqu'un d'autre, avec un montant fixé au départ. La carte cashback est gratuite et se remplit au fil des achats du client. Les deux affichent un solde en dirhams utilisable uniquement chez vous." },
       { q: "Les cartes cadeaux conviennent-elles aux cadeaux d'entreprise ?", a: "Oui. Une entreprise peut vous commander plusieurs cartes pour ses salariés ou ses clients. Vous importez la liste des bénéficiaires et émettez les cartes en quelques minutes, chacune avec son propre solde." },
     ],
