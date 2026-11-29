@@ -25,6 +25,7 @@ Where translations live:
 
 Translation rules:
 - Translate for search, not word for word: use the terms people in Morocco type in that language.
+- Terminology: a loyalty stamp is "ختم / الأختام" in Arabic (client's choice) and "تامبون / التامبونات" in Darija.
 - Keep brand and product names in Latin script: TRYB Loyalty, Apple Wallet, Google Wallet, PUSH, CNDP, PWA, API, plan names.
 - `title` ≤ 60 characters (≤ 65 for Arabic scripts), `description` 120–160 characters, keyword in title, H1 and intro.
 - Never invent statistics, client names, testimonials or product features. Product facts come from `src/i18n/pages/fr.ts`
